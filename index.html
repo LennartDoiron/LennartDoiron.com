@@ -295,15 +295,30 @@
       }
       .window.show {
         display: flex;
-        animation: pop 0.26s cubic-bezier(0.2, 1.2, 0.3, 1);
+        animation: winOpen 0.2s cubic-bezier(0.2, 0.8, 0.3, 1);
       }
-      @keyframes pop {
+      .window.closing {
+        display: flex;
+        animation: winClose 0.2s cubic-bezier(0.4, 0, 0.7, 1) forwards;
+      }
+      @keyframes winOpen {
         from {
           opacity: 0;
-          transform: scale(0.95) translateY(8px);
+          transform: scale(0);
         }
         to {
           opacity: 1;
+          transform: scale(1);
+        }
+      }
+      @keyframes winClose {
+        from {
+          opacity: 1;
+          transform: scale(1);
+        }
+        to {
+          opacity: 0;
+          transform: scale(0);
         }
       }
 
@@ -1149,18 +1164,27 @@
         );
         if (!win) return;
         if (!win.classList.contains("show")) {
+          win.classList.remove("closing");
           win.classList.add("show");
           btn && btn.classList.add("open");
         }
         focusWin(win);
       }
       function closeWin(win) {
-        win.classList.remove("show");
+        if (!win.classList.contains("show") || win.classList.contains("closing"))
+          return;
         const name = win.getAttribute("data-window");
         const btn = document.querySelector(
           '.dock-btn[data-window="' + name + '"]',
         );
         btn && btn.classList.remove("open");
+        // play the shrink animation, then actually hide the window
+        win.classList.add("closing");
+        win.addEventListener(
+          "animationend",
+          () => win.classList.remove("show", "closing"),
+          { once: true },
+        );
       }
 
       /* dock buttons */
