@@ -1187,9 +1187,19 @@
         );
       }
 
+      // clicking a dock button toggles its window: open if closed, close if open
+      function toggleWin(name) {
+        const win = document.querySelector(
+          '.window[data-window="' + name + '"]',
+        );
+        if (win && win.classList.contains("show") && !win.classList.contains("closing"))
+          closeWin(win);
+        else openWin(name);
+      }
+
       /* dock buttons */
       document.querySelectorAll(".dock-btn").forEach((btn) => {
-        btn.addEventListener("click", () => openWin(btn.dataset.window));
+        btn.addEventListener("click", () => toggleWin(btn.dataset.window));
       });
 
       /* per-window wiring: close, focus-on-click, drag */
