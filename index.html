@@ -1138,6 +1138,130 @@
 
     <script>
       /* ================================================================
+   SOUND EFFECTS  (synthesized with Web Audio — no audio files)
+   Each UI action gets its own tiny sound:
+     sfxOpen   — clicky tap (window opens)
+     sfxClose  — descending "thoop" (window closes)
+     sfxTheme  — two-note chime, down into dark / up into light
+     sfxScroll — short paper rustle (FAQ item opens)
+   ================================================================ */
+      let audioCtx = null;
+      // browsers only allow audio after a user gesture, and <details open>
+      // fires a stray toggle event on page load — so no sound until the
+      // visitor has actually interacted
+      let interacted = false;
+      window.addEventListener("pointerdown", () => (interacted = true), {
+        once: true,
+        capture: true,
+      });
+      window.addEventListener("keydown", () => (interacted = true), {
+        once: true,
+        capture: true,
+      });
+
+      function sfxCtx() {
+        if (!interacted) return null;
+        if (!audioCtx)
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        return audioCtx;
+      }
+
+      /* white-noise source, used for the click and the paper rustle */
+      function noiseBurst(ac, dur) {
+        const buf = ac.createBuffer(1, ac.sampleRate * dur, ac.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+        const src = ac.createBufferSource();
+        src.buffer = buf;
+        return src;
+      }
+
+      function sfxOpen() {
+        const ac = sfxCtx();
+        if (!ac) return;
+        const t = ac.currentTime;
+        // click body: a tight high-passed noise tap
+        const n = noiseBurst(ac, 0.04);
+        const hp = ac.createBiquadFilter();
+        hp.type = "highpass";
+        hp.frequency.value = 2000;
+        const ng = ac.createGain();
+        ng.gain.setValueAtTime(0.25, t);
+        ng.gain.exponentialRampToValueAtTime(0.001, t + 0.04);
+        n.connect(hp).connect(ng).connect(ac.destination);
+        n.start(t);
+        // plus a tiny upward blip so it feels like "open"
+        const o = ac.createOscillator();
+        o.type = "square";
+        o.frequency.setValueAtTime(700, t);
+        o.frequency.exponentialRampToValueAtTime(1100, t + 0.06);
+        const og = ac.createGain();
+        og.gain.setValueAtTime(0.07, t);
+        og.gain.exponentialRampToValueAtTime(0.001, t + 0.07);
+        o.connect(og).connect(ac.destination);
+        o.start(t);
+        o.stop(t + 0.08);
+      }
+
+      function sfxClose() {
+        const ac = sfxCtx();
+        if (!ac) return;
+        const t = ac.currentTime;
+        // descending "thoop" — clearly the opposite of the open click
+        const o = ac.createOscillator();
+        o.type = "triangle";
+        o.frequency.setValueAtTime(620, t);
+        o.frequency.exponentialRampToValueAtTime(150, t + 0.16);
+        const g = ac.createGain();
+        g.gain.setValueAtTime(0.18, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
+        o.connect(g).connect(ac.destination);
+        o.start(t);
+        o.stop(t + 0.2);
+      }
+
+      function sfxTheme(toDark) {
+        const ac = sfxCtx();
+        if (!ac) return;
+        const t = ac.currentTime;
+        // two soft sine notes: C5→G4 going dark, G4→C5 going light
+        const notes = toDark ? [523.25, 392] : [392, 523.25];
+        notes.forEach((freq, i) => {
+          const start = t + i * 0.09;
+          const o = ac.createOscillator();
+          o.type = "sine";
+          o.frequency.value = freq;
+          const g = ac.createGain();
+          g.gain.setValueAtTime(0.0001, start);
+          g.gain.exponentialRampToValueAtTime(0.15, start + 0.015);
+          g.gain.exponentialRampToValueAtTime(0.001, start + 0.25);
+          o.connect(g).connect(ac.destination);
+          o.start(start);
+          o.stop(start + 0.3);
+        });
+      }
+
+      function sfxScroll() {
+        const ac = sfxCtx();
+        if (!ac) return;
+        const t = ac.currentTime;
+        // short paper rustle: band-filtered noise sweeping upward
+        const n = noiseBurst(ac, 0.14);
+        const bp = ac.createBiquadFilter();
+        bp.type = "bandpass";
+        bp.Q.value = 1.2;
+        bp.frequency.setValueAtTime(900, t);
+        bp.frequency.exponentialRampToValueAtTime(2600, t + 0.12);
+        const g = ac.createGain();
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(0.22, t + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.14);
+        n.connect(bp).connect(g).connect(ac.destination);
+        n.start(t);
+      }
+
+      /* ================================================================
    DARK MODE  (persists choice in localStorage)
    ================================================================ */
       const toggle = document.getElementById("themeToggle");
@@ -1146,10 +1270,9 @@
         document.body.classList.add("dark");
       toggle.addEventListener("click", () => {
         document.body.classList.toggle("dark");
-        localStorage.setItem(
-          "theme",
-          document.body.classList.contains("dark") ? "dark" : "light",
-        );
+        const dark = document.body.classList.contains("dark");
+        localStorage.setItem("theme", dark ? "dark" : "light");
+        sfxTheme(dark);
       });
 
       /* ================================================================
@@ -1173,6 +1296,7 @@
           win.classList.remove("closing");
           win.classList.add("show");
           btn && btn.classList.add("open");
+          sfxOpen();
         }
         focusWin(win);
       }
@@ -1184,6 +1308,7 @@
           '.dock-btn[data-window="' + name + '"]',
         );
         btn && btn.classList.remove("open");
+        sfxClose();
         // play the shrink animation, then actually hide the window
         win.classList.add("closing");
         win.addEventListener(
@@ -1257,6 +1382,13 @@
           const t = e.touches ? e.touches[0] : e;
           return { x: t.clientX, y: t.clientY };
         }
+      });
+
+      /* FAQ items play a scroll-unrolling rustle when expanded (not on close) */
+      document.querySelectorAll(".faq details").forEach((d) => {
+        d.addEventListener("toggle", () => {
+          if (d.open) sfxScroll();
+        });
       });
 
       /* Esc closes the top-most open window */
