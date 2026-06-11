@@ -129,9 +129,11 @@
           background 0.35s,
           color 0.35s;
       }
-      .theme-toggle:hover {
-        transform: translate(-1px, -1px);
-        box-shadow: 5px 5px 0 var(--shadow-col);
+      @media (hover: hover) {
+        .theme-toggle:hover {
+          transform: translate(-1px, -1px);
+          box-shadow: 5px 5px 0 var(--shadow-col);
+        }
       }
       .theme-toggle:active {
         transform: translate(2px, 2px);
@@ -158,6 +160,9 @@
         position: relative;
         z-index: 2;
         height: 100vh;
+        /* dvh tracks the real visible area on mobile (collapsing URL bar);
+           identical to vh on desktop, and the vh line above is the fallback */
+        height: 100dvh;
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -261,11 +266,13 @@
         stroke-linecap: round;
         stroke-linejoin: round;
       }
-      .dock-btn:hover {
-        transform: translateY(-8px) scale(1.04);
-        background: var(--tomato);
-        color: #fff;
-        box-shadow: 0 6px 0 var(--shadow-col);
+      @media (hover: hover) {
+        .dock-btn:hover {
+          transform: translateY(-8px) scale(1.04);
+          background: var(--tomato);
+          color: #fff;
+          box-shadow: 0 6px 0 var(--shadow-col);
+        }
       }
       .dock-btn:active {
         transform: translateY(-2px);
@@ -370,10 +377,12 @@
           background 0.15s,
           color 0.15s;
       }
-      .win-close:hover {
-        background: var(--tomato);
-        border-color: var(--tomato);
-        color: #fff;
+      @media (hover: hover) {
+        .win-close:hover {
+          background: var(--tomato);
+          border-color: var(--tomato);
+          color: #fff;
+        }
       }
 
       .window-body {
@@ -409,9 +418,11 @@
         text-decoration: none;
         border-bottom: 2px solid var(--teal);
       }
-      .window-body a:hover {
-        background: var(--teal);
-        color: #fff;
+      @media (hover: hover) {
+        .window-body a:hover {
+          background: var(--teal);
+          color: #fff;
+        }
       }
       .divider {
         border: none;
@@ -530,9 +541,11 @@
         font-weight: 800;
         letter-spacing: 0.02em;
       }
-      .linklist a:hover {
-        background: var(--edge);
-        color: var(--bg);
+      @media (hover: hover) {
+        .linklist a:hover {
+          background: var(--edge);
+          color: var(--bg);
+        }
       }
       .link-ico {
         flex: 0 0 auto;
@@ -576,9 +589,11 @@
         letter-spacing: 0;
         color: var(--muted);
       }
-      .linklist a:hover .meta small {
-        color: var(--bg);
-        opacity: 0.75;
+      @media (hover: hover) {
+        .linklist a:hover .meta small {
+          color: var(--bg);
+          opacity: 0.75;
+        }
       }
       .linklist a .arr {
         opacity: 0.5;
@@ -714,11 +729,13 @@
         text-decoration: none;
         box-shadow: 4px 4px 0 var(--shadow-col);
       }
-      .window-body .contact-cta:hover {
-        background: var(--tomato-deep);
-        color: #000;
-        transform: translate(-1px, -1px);
-        box-shadow: 5px 5px 0 var(--shadow-col);
+      @media (hover: hover) {
+        .window-body .contact-cta:hover {
+          background: var(--tomato-deep);
+          color: #000;
+          transform: translate(-1px, -1px);
+          box-shadow: 5px 5px 0 var(--shadow-col);
+        }
       }
       .contact-grid {
         display: flex;
@@ -756,9 +773,15 @@
    ================================================================ */
       @media (max-width: 560px) {
         .dock {
+          /* pin to the bottom of the screen on phones; left/right centering
+             (not translateX) because the rise animation ends transform:none */
+          position: fixed;
+          left: 12px;
+          right: 12px;
+          bottom: 14px;
+          margin: 0;
           gap: 6px;
           padding: 8px;
-          bottom: 14px;
           width: calc(100vw - 24px);
           justify-content: space-between;
           border-radius: 14px;
@@ -1340,6 +1363,22 @@
         win.style.zIndex = zTop;
       }
 
+      /* keep a window fully on screen — the hard-coded open positions can
+         fall outside a phone's viewport. offsetWidth/Height ignore the
+         open animation's scale transform, so measuring is safe mid-open. */
+      function clampWin(win) {
+        const pad = 4;
+        let x = parseFloat(win.style.left) || 0;
+        let y = parseFloat(win.style.top) || 0;
+        x = Math.max(pad, Math.min(x, window.innerWidth - win.offsetWidth - pad));
+        y = Math.max(pad, Math.min(y, window.innerHeight - win.offsetHeight - pad));
+        win.style.left = x + "px";
+        win.style.top = y + "px";
+      }
+      window.addEventListener("resize", () => {
+        document.querySelectorAll(".window.show").forEach(clampWin);
+      });
+
       function openWin(name) {
         const win = document.querySelector(
           '.window[data-window="' + name + '"]',
@@ -1352,6 +1391,7 @@
           win.classList.remove("closing");
           win.classList.add("show");
           btn && btn.classList.add("open");
+          clampWin(win);
           sfxOpen();
         }
         focusWin(win);
