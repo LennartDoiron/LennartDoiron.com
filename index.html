@@ -584,7 +584,21 @@
         opacity: 0.5;
       }
 
-      /* work cards */
+      /* work cards — grouped under small uppercase headings */
+      .work-group {
+        margin-bottom: 24px;
+      }
+      .work-group:last-child {
+        margin-bottom: 0;
+      }
+      .group-title {
+        font-weight: 900;
+        font-size: 0.78rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--tomato);
+        margin-bottom: 10px;
+      }
       .work {
         display: flex;
         flex-direction: column;
@@ -914,14 +928,12 @@
           <div class="about-section">
             <h3>Education</h3>
             <!-- EDIT: add your education here -->
-            <p>Your degree / school — Year</p>
-            <p>Another course or certification — Year</p>
+            <p>WIP</p>
           </div>
           <div class="about-section">
             <h3>Interests</h3>
             <!-- EDIT: add your interests here -->
-            <p>What you like building, hobbies, things you're into.</p>
-            <p>Add as many lines as you want — this area scrolls.</p>
+            <p>WIP</p>
           </div>
         </div>
       </div>
@@ -939,7 +951,7 @@
         <button class="win-close" data-close aria-label="Close">✕</button>
       </div>
       <div class="window-body">
-        <div class="sub">clicking any of the links will open a new tab</div>
+        <div class="sub">Clicking any of the links will open a new tab</div>
         <!-- EDIT: change each href="#" to your real profile URL.
              To use a real logo image, replace the text inside
              <span class="link-ico"> with: <img src="github.png" alt="" /> -->
@@ -982,7 +994,7 @@
           <li>
             <a href="#" target="_blank" rel="noopener">
               <span class="link-ico">+</span>
-              <span class="meta">Add a link<small>placeholder</small></span>
+              <span class="meta">Placeholder link<small>placeholder</small></span>
               <span class="arr">↗</span>
             </a>
           </li>
@@ -1002,35 +1014,57 @@
         <button class="win-close" data-close aria-label="Close">✕</button>
       </div>
       <div class="window-body">
-        <div class="sub">projects &amp; things I've shipped</div>
-        <!-- EDIT: duplicate a .work-item block for each project -->
-        <div class="work">
-          <div class="work-item">
-            <div class="top">
-              <h3>Project One</h3>
-              <span class="yr">2026</span>
+        <div class="sub">My work history and projects</div>
+
+        <!-- EDIT: one .work-item per employer — fill in the company name,
+             dates employed, role, and a line or two about what you did -->
+        <div class="work-group">
+          <h3 class="group-title">Work History</h3>
+          <div class="work">
+            <div class="work-item">
+              <div class="top">
+                <h3>Company One — WIP</h3>
+                <span class="yr">Dates employed: WIP</span>
+              </div>
+              <p>Role: WIP</p>
+              <p>WIP</p>
             </div>
-            <p>
-              A short description of what it is and what you did. One or two
-              lines is plenty.
-            </p>
-            <div class="tags">
-              <span class="tag">React</span><span class="tag">Node</span
-              ><span class="tag">Postgres</span>
+            <div class="work-item">
+              <div class="top">
+                <h3>Company Two — WIP</h3>
+                <span class="yr">Dates employed: WIP</span>
+              </div>
+              <p>Role: WIP</p>
+              <p>WIP</p>
+            </div>
+            <div class="work-item">
+              <div class="top">
+                <h3>Company Three — WIP</h3>
+                <span class="yr">Dates employed: WIP</span>
+              </div>
+              <p>Role: WIP</p>
+              <p>WIP</p>
             </div>
           </div>
-          <div class="work-item">
-            <div class="top">
-              <h3>Project Two</h3>
-              <span class="yr">2025</span>
+        </div>
+
+        <!-- EDIT: duplicate a .work-item block for each project -->
+        <div class="work-group">
+          <h3 class="group-title">Projects</h3>
+          <div class="work">
+            <div class="work-item">
+              <div class="top">
+                <h3>WIP</h3>
+                <span class="yr">2026</span>
+              </div>
+              <p>WIP</p>
             </div>
-            <p>
-              Another project. Mention the problem it solved or the impact it
-              had.
-            </p>
-            <div class="tags">
-              <span class="tag">TypeScript</span
-              ><span class="tag">Next.js</span>
+            <div class="work-item">
+              <div class="top">
+                <h3>WIP</h3>
+                <span class="yr">2025</span>
+              </div>
+              <p>WIP</p>
             </div>
           </div>
         </div>
@@ -1049,63 +1083,63 @@
         <button class="win-close" data-close aria-label="Close">✕</button>
       </div>
       <div class="window-body faq-body">
-        <div class="sub">click a question to expand</div>
+        <div class="sub">Click a question to expand</div>
         <!-- EDIT: each <details> is one Q&A. The <svg> is the up/down arrow —
              leave it as-is; just change the question and answer text. -->
         <div class="faq">
           <details open>
             <summary>
-              Question one?
+              Question 1 - WIP
               <span class="chev"
                 ><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></svg
               ></span>
             </summary>
-            <p>Write your answer here.</p>
+            <p>WIP</p>
           </details>
           <details>
             <summary>
-              Question two?
+              Question 2 - WIP
               <span class="chev"
                 ><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></svg
               ></span>
             </summary>
-            <p>Write your answer here.</p>
+            <p>WIP</p>
           </details>
           <details>
             <summary>
-              Question three?
+              Question 3 - WIP
               <span class="chev"
                 ><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></svg
               ></span>
             </summary>
-            <p>Write your answer here.</p>
+            <p>WIP</p>
           </details>
           <details>
             <summary>
-              Question four?
+              Question 4 - WIP
               <span class="chev"
                 ><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></svg
               ></span>
             </summary>
-            <p>Write your answer here.</p>
+            <p>WIP</p>
           </details>
           <details>
             <summary>
-              Question five?
+              Question 5 - WIP
               <span class="chev"
                 ><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></svg
               ></span>
             </summary>
-            <p>Write your answer here.</p>
+            <p>WIP</p>
           </details>
           <details>
             <summary>
-              Question six?
+              Question 6 - WIP
               <span class="chev"
                 ><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></svg
               ></span>
             </summary>
-            <p>Write your answer here.</p>
+            <p>WIP</p>
           </details>
         </div>
       </div>
@@ -1143,7 +1177,8 @@
      sfxOpen   — clicky tap (window opens)
      sfxClose  — descending "thoop" (window closes)
      sfxTheme  — two-note chime, down into dark / up into light
-     sfxScroll — short paper rustle (FAQ item opens)
+     sfxFaqOpen  — rising bloop (FAQ item expands)
+     sfxFaqClose — falling bloop (FAQ item collapses)
    ================================================================ */
       let audioCtx = null;
       // browsers only allow audio after a user gesture, and <details open>
@@ -1242,23 +1277,44 @@
         });
       }
 
-      function sfxScroll() {
+      /* one round sine "bloop" with a faint octave shimmer on top —
+         shared by the two FAQ sounds, which just bend it up or down */
+      function bloop(from, to, vol, dur) {
         const ac = sfxCtx();
         if (!ac) return;
         const t = ac.currentTime;
-        // short paper rustle: band-filtered noise sweeping upward
-        const n = noiseBurst(ac, 0.14);
-        const bp = ac.createBiquadFilter();
-        bp.type = "bandpass";
-        bp.Q.value = 1.2;
-        bp.frequency.setValueAtTime(900, t);
-        bp.frequency.exponentialRampToValueAtTime(2600, t + 0.12);
+        const o = ac.createOscillator();
+        o.type = "sine";
+        o.frequency.setValueAtTime(from, t);
+        o.frequency.exponentialRampToValueAtTime(to, t + dur * 0.45);
         const g = ac.createGain();
         g.gain.setValueAtTime(0.0001, t);
-        g.gain.exponentialRampToValueAtTime(0.22, t + 0.02);
-        g.gain.exponentialRampToValueAtTime(0.001, t + 0.14);
-        n.connect(bp).connect(g).connect(ac.destination);
-        n.start(t);
+        g.gain.exponentialRampToValueAtTime(vol, t + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+        o.connect(g).connect(ac.destination);
+        o.start(t);
+        o.stop(t + dur + 0.02);
+        const h = ac.createOscillator();
+        h.type = "sine";
+        h.frequency.setValueAtTime(from * 2, t);
+        h.frequency.exponentialRampToValueAtTime(to * 2, t + dur * 0.45);
+        const hg = ac.createGain();
+        hg.gain.setValueAtTime(0.0001, t);
+        hg.gain.exponentialRampToValueAtTime(vol * 0.25, t + 0.012);
+        hg.gain.exponentialRampToValueAtTime(0.001, t + dur * 0.8);
+        h.connect(hg).connect(ac.destination);
+        h.start(t);
+        h.stop(t + dur);
+      }
+
+      function sfxFaqOpen() {
+        // rising bloop — the answer popping open
+        bloop(440, 740, 0.2, 0.2);
+      }
+
+      function sfxFaqClose() {
+        // falling bloop, a touch quicker and quieter — tucking back in
+        bloop(620, 400, 0.16, 0.16);
       }
 
       /* ================================================================
@@ -1384,10 +1440,11 @@
         }
       });
 
-      /* FAQ items play a scroll-unrolling rustle when expanded (not on close) */
+      /* FAQ items: rising bloop when expanded, falling bloop when closed */
       document.querySelectorAll(".faq details").forEach((d) => {
         d.addEventListener("toggle", () => {
-          if (d.open) sfxScroll();
+          if (d.open) sfxFaqOpen();
+          else sfxFaqClose();
         });
       });
 
