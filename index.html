@@ -32,8 +32,8 @@
         --bar-bg: #1c1a17;
         --bar-text: #f3e7d0;
 
-        --tomato: #e8552d;
-        --tomato-deep: #c93f1c;
+        --tomato: #269cc2;
+        --tomato-deep: #1e7c9c;
         --teal: #16877a;
         --gold: #e9a93c;
 
@@ -452,22 +452,20 @@
       }
       .profile-meta .namerow {
         display: flex;
-        align-items: baseline;
+        align-items: center;
         justify-content: flex-start;
         gap: 8px;
       }
       .profile-meta .fullname {
         font-weight: 900;
-        font-size: 1.45rem;
+        font-size: 1.65rem;
         letter-spacing: -0.01em;
       }
       .profile-meta .nick {
         flex: 0 0 auto;
         font-weight: 800;
-        font-size: 14px;
+        font-size: 17px;
         color: var(--tomato);
-        position: relative;
-        top: -4px;
       }
       .profile-meta .tagline {
         margin-top: 4px;
@@ -539,6 +537,16 @@
         width: 100%;
         height: 100%;
         object-fit: cover;
+        display: block;
+      }
+      /* theme-swapping icons: show one image per theme */
+      .link-ico .ico-dark {
+        display: none;
+      }
+      body.dark .link-ico .ico-light {
+        display: none;
+      }
+      body.dark .link-ico .ico-dark {
         display: block;
       }
       .linklist .meta {
@@ -924,14 +932,23 @@
         <ul class="linklist">
           <li>
             <a href="#" target="_blank" rel="noopener">
-              <span class="link-ico">GH</span>
+              <span class="link-ico"
+                ><img
+                  class="ico-light"
+                  src="icons/github_logo_lighttheme.png"
+                  alt="GitHub"
+                /><img
+                  class="ico-dark"
+                  src="icons/github_logo_darktheme.png"
+                  alt="GitHub"
+              /></span>
               <span class="meta">GitHub<small>github.com/yourname</small></span>
               <span class="arr">↗</span>
             </a>
           </li>
           <li>
             <a href="#" target="_blank" rel="noopener">
-              <span class="link-ico">in</span>
+              <span class="link-ico"><img src="icons/linkedin_logo.png" alt="LinkedIn" /></span>
               <span class="meta"
                 >LinkedIn<small>linkedin.com/in/yourname</small></span
               >
@@ -1103,7 +1120,8 @@
    DARK MODE  (persists choice in localStorage)
    ================================================================ */
       const toggle = document.getElementById("themeToggle");
-      if (localStorage.getItem("theme") === "dark")
+      // dark by default; only light if the visitor has chosen it before
+      if (localStorage.getItem("theme") !== "light")
         document.body.classList.add("dark");
       toggle.addEventListener("click", () => {
         document.body.classList.toggle("dark");
