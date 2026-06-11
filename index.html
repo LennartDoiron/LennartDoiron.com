@@ -1,294 +1,856 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Lenny — Software Developer</title>
-<meta name="description" content="Hi! I'm Lenny, a software developer." />
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lenny — Software Developer</title>
+    <meta name="description" content="Hi! I'm Lenny, a software developer." />
 
-<!-- ============================================================= -->
-<!--  FONT  (clean, friendly, rounded — similar to the original)   -->
-<!-- ============================================================= -->
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,600&display=swap" rel="stylesheet" />
+    <!-- ============================================================= -->
+    <!--  FONT  (clean, friendly, rounded — similar to the original)   -->
+    <!-- ============================================================= -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,600&display=swap"
+      rel="stylesheet"
+    />
 
-<style>
-/* ================================================================
+    <style>
+      /* ================================================================
    DESIGN TOKENS  — semantic, so light/dark just swap values.
    ================================================================ */
-:root{
-  --bg:#f3e7d0;
-  --dot:rgba(28,26,23,.10);
-  --surface:#fbf4e6;
-  --surface-2:#f3e7d0;
-  --text:#1c1a17;
-  --muted:#534d44;
-  --edge:#1c1a17;
-  --shadow-col:#1c1a17;
-  --bar-bg:#1c1a17;
-  --bar-text:#f3e7d0;
+      :root {
+        --bg: #f3e7d0;
+        --dot: rgba(28, 26, 23, 0.1);
+        --surface: #fbf4e6;
+        --surface-2: #f3e7d0;
+        --text: #1c1a17;
+        --muted: #534d44;
+        --edge: #1c1a17;
+        --shadow-col: #1c1a17;
+        --bar-bg: #1c1a17;
+        --bar-text: #f3e7d0;
 
-  --tomato:#e8552d;
-  --tomato-deep:#c93f1c;
-  --teal:#16877a;
-  --gold:#e9a93c;
+        --tomato: #e8552d;
+        --tomato-deep: #c93f1c;
+        --teal: #16877a;
+        --gold: #e9a93c;
 
-  --shadow:6px 6px 0 var(--shadow-col);
-  --shadow-lift:10px 12px 0 rgba(28,26,23,.85);
-  --radius:6px;
-  --bar-h:34px;
-}
-body.dark{
-  --bg:#181612;
-  --dot:rgba(243,231,208,.06);
-  --surface:#262320;
-  --surface-2:#201d1a;
-  --text:#f0e6d2;
-  --muted:#b7ab97;
-  --edge:#f0e6d2;
-  --shadow-col:#000000;
-  --bar-bg:#0f0d0b;
-  --bar-text:#f0e6d2;
-  --shadow-lift:10px 12px 0 rgba(0,0,0,.6);
-}
+        --shadow: 6px 6px 0 var(--shadow-col);
+        --shadow-lift: 10px 12px 0 rgba(28, 26, 23, 0.85);
+        --radius: 6px;
+        --bar-h: 34px;
+      }
+      body.dark {
+        --bg: #181612;
+        --dot: rgba(243, 231, 208, 0.06);
+        --surface: #262320;
+        --surface-2: #201d1a;
+        --text: #f0e6d2;
+        --muted: #b7ab97;
+        --edge: #f0e6d2;
+        --shadow-col: #000000;
+        --bar-bg: #0f0d0b;
+        --bar-text: #f0e6d2;
+        --shadow-lift: 10px 12px 0 rgba(0, 0, 0, 0.6);
+      }
 
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%}
-body{
-  font-family:"Nunito",system-ui,sans-serif;
-  color:var(--text);
-  background:var(--bg);
-  background-image:radial-gradient(circle at 1px 1px, var(--dot) 1px, transparent 0);
-  background-size:22px 22px;
-  overflow:hidden;
-  -webkit-font-smoothing:antialiased;
-  transition:background-color .35s ease, color .35s ease;
-}
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        font-family: "Nunito", system-ui, sans-serif;
+        color: var(--text);
+        background: var(--bg);
+        background-image: radial-gradient(
+          circle at 1px 1px,
+          var(--dot) 1px,
+          transparent 0
+        );
+        background-size: 22px 22px;
+        overflow: hidden;
+        -webkit-font-smoothing: antialiased;
+        transition:
+          background-color 0.35s ease,
+          color 0.35s ease;
+      }
 
-/* soft vignette + faux grain for atmosphere */
-body::before{
-  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
-  background:radial-gradient(120% 120% at 50% 0%, transparent 55%, rgba(0,0,0,.14) 100%);
-}
-body::after{
-  content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.05;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
+      /* soft vignette + faux grain for atmosphere */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        background: radial-gradient(
+          120% 120% at 50% 0%,
+          transparent 55%,
+          rgba(0, 0, 0, 0.14) 100%
+        );
+      }
+      body::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 1;
+        opacity: 0.05;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      }
 
-/* ================================================================
+      /* ================================================================
    DARK-MODE TOGGLE  (top-left, the only chrome on the page)
    ================================================================ */
-.theme-toggle{
-  position:fixed;top:18px;left:18px;z-index:9000;
-  width:46px;height:46px;display:grid;place-items:center;cursor:pointer;
-  background:var(--surface);color:var(--text);
-  border:2px solid var(--edge);border-radius:50%;
-  box-shadow:4px 4px 0 var(--shadow-col);
-  transition:transform .18s, box-shadow .18s, background .35s, color .35s;
-}
-.theme-toggle:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--shadow-col)}
-.theme-toggle:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--shadow-col)}
-.theme-toggle svg{width:22px;height:22px}
-.theme-toggle .moon{display:none}
-body.dark .theme-toggle .sun{display:none}
-body.dark .theme-toggle .moon{display:block}
+      .theme-toggle {
+        position: fixed;
+        top: 18px;
+        left: 18px;
+        z-index: 9000;
+        width: 46px;
+        height: 46px;
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+        background: var(--surface);
+        color: var(--text);
+        border: 2px solid var(--edge);
+        border-radius: 50%;
+        box-shadow: 4px 4px 0 var(--shadow-col);
+        transition:
+          transform 0.18s,
+          box-shadow 0.18s,
+          background 0.35s,
+          color 0.35s;
+      }
+      .theme-toggle:hover {
+        transform: translate(-1px, -1px);
+        box-shadow: 5px 5px 0 var(--shadow-col);
+      }
+      .theme-toggle:active {
+        transform: translate(2px, 2px);
+        box-shadow: 2px 2px 0 var(--shadow-col);
+      }
+      .theme-toggle svg {
+        width: 22px;
+        height: 22px;
+      }
+      .theme-toggle .moon {
+        display: none;
+      }
+      body.dark .theme-toggle .sun {
+        display: none;
+      }
+      body.dark .theme-toggle .moon {
+        display: block;
+      }
 
-/* ================================================================
+      /* ================================================================
    DESKTOP / HERO
    ================================================================ */
-.desktop{position:relative;z-index:2;height:100vh;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+      .desktop {
+        position: relative;
+        z-index: 2;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+      }
 
-.hero{max-width:760px;padding:24px}
-.hero .hi{
-  font-weight:900;
-  font-size:clamp(3rem,11vw,7.5rem);
-  line-height:.95;letter-spacing:-.03em;
-  opacity:0;transform:translateY(18px);
-  animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards;
-}
-.hero .hi em{font-style:normal;color:var(--tomato)}
-.hero .role{
-  margin-top:16px;display:inline-flex;align-items:center;gap:10px;
-  font-size:clamp(.85rem,2.4vw,1.05rem);letter-spacing:.32em;text-transform:uppercase;
-  font-weight:800;color:var(--muted);
-  opacity:0;transform:translateY(14px);
-  animation:rise .9s .18s cubic-bezier(.2,.8,.2,1) forwards;
-}
+      .hero {
+        max-width: 760px;
+        padding: 24px;
+      }
+      .hero .hi {
+        font-weight: 900;
+        font-size: clamp(3rem, 11vw, 7.5rem);
+        line-height: 0.95;
+        letter-spacing: -0.03em;
+        opacity: 0;
+        transform: translateY(18px);
+        animation: rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+      }
+      .hero .hi em {
+        font-style: normal;
+        color: var(--tomato);
+      }
+      .hero .role {
+        margin-top: 16px;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: clamp(0.85rem, 2.4vw, 1.05rem);
+        letter-spacing: 0.32em;
+        text-transform: uppercase;
+        font-weight: 800;
+        color: var(--muted);
+        opacity: 0;
+        transform: translateY(14px);
+        animation: rise 0.9s 0.18s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+      }
 
-@keyframes rise{to{opacity:1;transform:none}}
+      @keyframes rise {
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
 
-/* ================================================================
+      /* ================================================================
    DOCK  (the nav buttons)
    ================================================================ */
-.dock{
-  margin:72px auto 0;z-index:5000;
-  display:inline-flex;gap:10px;padding:10px 12px;
-  background:var(--surface);
-  border:2px solid var(--edge);border-radius:16px;
-  box-shadow:var(--shadow);
-  opacity:0;animation:rise .8s .45s cubic-bezier(.2,.8,.2,1) forwards;
-  transition:background .35s, border-color .35s;
-}
-.dock-btn{
-  font-family:inherit;cursor:pointer;
-  display:flex;flex-direction:column;align-items:center;gap:6px;
-  padding:10px 16px;min-width:80px;
-  background:var(--surface-2);color:var(--text);
-  border:2px solid var(--edge);border-radius:10px;
-  font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
-  transition:transform .16s cubic-bezier(.2,.8,.2,1),background .16s,color .16s,box-shadow .16s;
-}
-.dock-btn .ico{width:26px;height:26px;display:grid;place-items:center}
-.dock-btn .ico svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:2;
-  stroke-linecap:round;stroke-linejoin:round}
-.dock-btn:hover{transform:translateY(-8px) scale(1.04);background:var(--tomato);color:#fff;box-shadow:0 6px 0 var(--shadow-col)}
-.dock-btn:active{transform:translateY(-2px)}
-.dock-btn.open{background:var(--tomato);color:#fff}
+      .dock {
+        margin: 72px auto 0;
+        z-index: 5000;
+        display: inline-flex;
+        gap: 10px;
+        padding: 10px 12px;
+        background: var(--surface);
+        border: 2px solid var(--edge);
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+        opacity: 0;
+        animation: rise 0.8s 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        transition:
+          background 0.35s,
+          border-color 0.35s;
+      }
+      .dock-btn {
+        font-family: inherit;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        padding: 10px 16px;
+        min-width: 80px;
+        background: var(--surface-2);
+        color: var(--text);
+        border: 2px solid var(--edge);
+        border-radius: 10px;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        transition:
+          transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1),
+          background 0.16s,
+          color 0.16s,
+          box-shadow 0.16s;
+      }
+      .dock-btn .ico {
+        width: 26px;
+        height: 26px;
+        display: grid;
+        place-items: center;
+      }
+      .dock-btn .ico svg {
+        width: 26px;
+        height: 26px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .dock-btn:hover {
+        transform: translateY(-8px) scale(1.04);
+        background: var(--tomato);
+        color: #fff;
+        box-shadow: 0 6px 0 var(--shadow-col);
+      }
+      .dock-btn:active {
+        transform: translateY(-2px);
+      }
+      .dock-btn.open {
+        background: var(--tomato);
+        color: #fff;
+      }
 
-/* ================================================================
+      /* ================================================================
    WINDOWS
    ================================================================ */
-.window{
-  position:fixed;z-index:100;width:min(540px,92vw);
-  background:var(--surface);
-  border:2px solid var(--edge);border-radius:var(--radius);
-  box-shadow:var(--shadow-lift);
-  display:none;flex-direction:column;overflow:hidden;
-  transition:background .35s, border-color .35s;
-}
-.window.show{display:flex;animation:pop .26s cubic-bezier(.2,1.2,.3,1)}
-@keyframes pop{from{opacity:0;transform:scale(.95) translateY(8px)}to{opacity:1}}
+      .window {
+        position: fixed;
+        z-index: 100;
+        width: min(540px, 92vw);
+        background: var(--surface);
+        border: 2px solid var(--edge);
+        border-radius: var(--radius);
+        box-shadow: none;
+        display: none;
+        flex-direction: column;
+        overflow: hidden;
+        transition:
+          background 0.35s,
+          border-color 0.35s;
+      }
+      .window.show {
+        display: flex;
+        animation: pop 0.26s cubic-bezier(0.2, 1.2, 0.3, 1);
+      }
+      @keyframes pop {
+        from {
+          opacity: 0;
+          transform: scale(0.95) translateY(8px);
+        }
+        to {
+          opacity: 1;
+        }
+      }
 
-.titlebar{
-  height:var(--bar-h);flex:0 0 auto;cursor:grab;user-select:none;
-  display:flex;align-items:center;gap:10px;padding:0 8px 0 14px;
-  background:var(--bar-bg);color:var(--bar-text);
-  background-image:repeating-linear-gradient(180deg,rgba(255,255,255,.08) 0 1px,transparent 1px 3px);
-}
-.titlebar:active{cursor:grabbing}
-.titlebar .title{font-size:13px;font-weight:800;letter-spacing:.04em;flex:1;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.win-close{
-  font-family:inherit;cursor:pointer;flex:0 0 auto;
-  width:22px;height:22px;display:grid;place-items:center;
-  background:transparent;color:var(--bar-text);
-  border:1.5px solid var(--bar-text);border-radius:5px;
-  font-size:13px;font-weight:800;line-height:1;
-  transition:background .15s,color .15s;
-}
-.win-close:hover{background:var(--tomato);border-color:var(--tomato);color:#fff}
+      .titlebar {
+        height: var(--bar-h);
+        flex: 0 0 auto;
+        cursor: grab;
+        user-select: none;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 0 8px 0 14px;
+        background: var(--bar-bg);
+        color: var(--bar-text);
+        background-image: repeating-linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.08) 0 1px,
+          transparent 1px 3px
+        );
+      }
+      .titlebar:active {
+        cursor: grabbing;
+      }
+      .titlebar .title {
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        flex: 1;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .win-close {
+        font-family: inherit;
+        cursor: pointer;
+        flex: 0 0 auto;
+        width: 22px;
+        height: 22px;
+        display: grid;
+        place-items: center;
+        background: transparent;
+        color: var(--bar-text);
+        border: 1.5px solid var(--bar-text);
+        border-radius: 5px;
+        font-size: 13px;
+        font-weight: 800;
+        line-height: 1;
+        transition:
+          background 0.15s,
+          color 0.15s;
+      }
+      .win-close:hover {
+        background: var(--tomato);
+        border-color: var(--tomato);
+        color: #fff;
+      }
 
-.window-body{
-  padding:26px 28px 30px;overflow:auto;max-height:62vh;
-  font-size:15px;line-height:1.65;color:var(--text);
-}
-.window-body h2{font-weight:900;font-size:1.7rem;letter-spacing:-.01em;margin-bottom:6px}
-.window-body h2 .accent{color:var(--tomato)}
-.window-body .sub{color:var(--muted);font-size:12.5px;letter-spacing:.04em;margin-bottom:18px;font-weight:700}
-.window-body p{margin-bottom:14px}
-.window-body a{color:var(--teal);font-weight:800;text-decoration:none;border-bottom:2px solid var(--teal)}
-.window-body a:hover{background:var(--teal);color:#fff}
-.divider{border:none;border-top:2px dashed var(--muted);opacity:.5;margin:20px 0}
+      .window-body {
+        padding: 26px 28px 30px;
+        overflow: auto;
+        max-height: 62vh;
+        font-size: 15px;
+        line-height: 1.65;
+        color: var(--text);
+      }
+      .window-body h2 {
+        font-weight: 900;
+        font-size: 1.7rem;
+        letter-spacing: -0.01em;
+        margin-bottom: 6px;
+      }
+      .window-body h2 .accent {
+        color: var(--tomato);
+      }
+      .window-body .sub {
+        color: var(--muted);
+        font-size: 12.5px;
+        letter-spacing: 0.04em;
+        margin-bottom: 18px;
+        font-weight: 700;
+      }
+      .window-body p {
+        margin-bottom: 14px;
+      }
+      .window-body a {
+        color: var(--teal);
+        font-weight: 800;
+        text-decoration: none;
+        border-bottom: 2px solid var(--teal);
+      }
+      .window-body a:hover {
+        background: var(--teal);
+        color: #fff;
+      }
+      .divider {
+        border: none;
+        border-top: 2px dashed var(--muted);
+        opacity: 0.5;
+        margin: 20px 0;
+      }
 
-/* link list */
-.linklist{list-style:none;display:flex;flex-direction:column;gap:10px}
-.linklist a{display:flex;align-items:center;justify-content:space-between;
-  border:2px solid var(--edge);border-radius:8px;padding:11px 14px;
-  background:var(--surface-2);color:var(--text);font-weight:800;letter-spacing:.03em}
-.linklist a:hover{background:var(--edge);color:var(--bg)}
-.linklist a .arr{opacity:.6}
+      /* ===== ABOUT — static profile header + scrollable body ===== */
+      .about-body {
+        padding: 0;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        height: 56vh;
+        max-height: 56vh;
+      }
+      .profile-header {
+        flex: 0 0 auto;
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+        padding: 22px 24px;
+        border-bottom: 2px solid var(--edge);
+      }
+      .avatar {
+        flex: 0 0 auto;
+        width: 76px;
+        height: 76px;
+        border-radius: 50%;
+        border: 2px solid var(--edge);
+        background: var(--surface-2);
+        overflow: hidden;
+        display: grid;
+        place-items: center;
+        text-align: center;
+        font-size: 10px;
+        font-weight: 800;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+      .avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .profile-meta {
+        flex: 1;
+        min-width: 0;
+        padding-top: 4px;
+      }
+      .profile-meta .namerow {
+        display: flex;
+        align-items: baseline;
+        justify-content: flex-start;
+        gap: 8px;
+      }
+      .profile-meta .fullname {
+        font-weight: 900;
+        font-size: 1.45rem;
+        letter-spacing: -0.01em;
+      }
+      .profile-meta .nick {
+        flex: 0 0 auto;
+        font-weight: 800;
+        font-size: 14px;
+        color: var(--tomato);
+        position: relative;
+        top: -4px;
+      }
+      .profile-meta .tagline {
+        margin-top: 4px;
+        color: var(--muted);
+        font-weight: 700;
+        font-size: 13.5px;
+      }
+      .about-scroll {
+        flex: 1;
+        overflow-y: auto;
+        padding: 20px 24px 24px;
+      }
+      .about-section {
+        margin-bottom: 20px;
+      }
+      .about-section:last-child {
+        margin-bottom: 0;
+      }
+      .about-section h3 {
+        font-weight: 900;
+        font-size: 0.78rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--tomato);
+        margin-bottom: 8px;
+      }
+      .about-section p {
+        margin-bottom: 8px;
+      }
 
-/* work cards */
-.work{display:flex;flex-direction:column;gap:14px}
-.work-item{border:2px solid var(--edge);border-radius:8px;padding:14px 16px;background:var(--surface-2)}
-.work-item .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-.work-item h3{font-size:1.05rem;font-weight:800}
-.work-item .yr{font-size:12px;color:var(--muted);font-weight:700}
-.work-item p{font-size:13.5px;color:var(--muted);margin:6px 0 0;font-weight:600}
-.tags{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
-.tag{font-size:11px;padding:3px 9px;border:1.5px solid var(--edge);border-radius:999px;letter-spacing:.04em;font-weight:700}
+      /* link list */
+      .linklist {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .linklist a {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        border: 2px solid var(--edge);
+        border-radius: 10px;
+        padding: 11px 13px;
+        background: var(--surface-2);
+        color: var(--text);
+        font-weight: 800;
+        letter-spacing: 0.02em;
+      }
+      .linklist a:hover {
+        background: var(--edge);
+        color: var(--bg);
+      }
+      .link-ico {
+        flex: 0 0 auto;
+        width: 40px;
+        height: 40px;
+        border-radius: 9px;
+        border: 2px solid var(--edge);
+        background: var(--surface);
+        color: var(--text);
+        overflow: hidden;
+        display: grid;
+        place-items: center;
+        font-weight: 900;
+        font-size: 14px;
+      }
+      .link-ico img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .linklist .meta {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        line-height: 1.25;
+      }
+      .linklist .meta small {
+        font-weight: 700;
+        font-size: 11px;
+        letter-spacing: 0;
+        color: var(--muted);
+      }
+      .linklist a:hover .meta small {
+        color: var(--bg);
+        opacity: 0.75;
+      }
+      .linklist a .arr {
+        opacity: 0.5;
+      }
 
-/* faq */
-.faq details{border:2px solid var(--edge);border-radius:8px;margin-bottom:10px;background:var(--surface-2);overflow:hidden}
-.faq summary{cursor:pointer;padding:12px 15px;font-weight:800;list-style:none;display:flex;justify-content:space-between;align-items:center}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary .plus{transition:transform .2s;color:var(--tomato);font-size:18px}
-.faq details[open] summary .plus{transform:rotate(45deg)}
-.faq details p{padding:0 15px 14px;font-size:14px;color:var(--muted);font-weight:600}
+      /* work cards */
+      .work {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .work-item {
+        border: 2px solid var(--edge);
+        border-radius: 8px;
+        padding: 14px 16px;
+        background: var(--surface-2);
+      }
+      .work-item .top {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 10px;
+      }
+      .work-item h3 {
+        font-size: 1.05rem;
+        font-weight: 800;
+      }
+      .work-item .yr {
+        font-size: 12px;
+        color: var(--muted);
+        font-weight: 700;
+      }
+      .work-item p {
+        font-size: 13.5px;
+        color: var(--muted);
+        margin: 6px 0 0;
+        font-weight: 600;
+      }
+      .tags {
+        margin-top: 10px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .tag {
+        font-size: 11px;
+        padding: 3px 9px;
+        border: 1.5px solid var(--edge);
+        border-radius: 999px;
+        letter-spacing: 0.04em;
+        font-weight: 700;
+      }
 
-/* contact */
-.contact-cta{display:inline-flex;align-items:center;gap:10px;margin-top:8px;
-  background:var(--tomato);color:#fff;border:2px solid var(--edge);border-radius:10px;
-  padding:13px 20px;font-weight:800;letter-spacing:.05em;text-decoration:none;box-shadow:4px 4px 0 var(--shadow-col)}
-.contact-cta:hover{background:var(--tomato-deep);color:#fff;transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--shadow-col)}
-.contact-grid{display:flex;flex-direction:column;gap:8px;margin-top:18px;font-size:14px;font-weight:600}
-.contact-grid div{display:flex;gap:10px}
-.contact-grid b{color:var(--text);min-width:80px;font-weight:800}
+      /* faq — fixed height so the window scrolls instead of growing */
+      .faq-body {
+        height: 56vh;
+        max-height: 56vh;
+      }
+      .faq details {
+        border: 2px solid var(--edge);
+        border-radius: 8px;
+        margin-bottom: 10px;
+        background: var(--surface-2);
+        overflow: hidden;
+      }
+      .faq summary {
+        cursor: pointer;
+        padding: 12px 15px;
+        font-weight: 800;
+        list-style: none;
+        display: flex;
+        gap: 10px;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .faq summary::-webkit-details-marker {
+        display: none;
+      }
+      .faq summary .chev {
+        flex: 0 0 auto;
+        color: var(--tomato);
+        transition: transform 0.25s ease;
+        display: grid;
+        place-items: center;
+      }
+      .faq summary .chev svg {
+        width: 18px;
+        height: 18px;
+        display: block;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 2.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .faq details[open] summary .chev {
+        transform: rotate(180deg);
+      }
+      .faq details p {
+        padding: 0 15px 14px;
+        font-size: 14px;
+        color: var(--muted);
+        font-weight: 600;
+      }
 
-/* scrollbar */
-.window-body::-webkit-scrollbar{width:12px}
-.window-body::-webkit-scrollbar-track{background:var(--surface-2)}
-.window-body::-webkit-scrollbar-thumb{background:var(--edge);border:3px solid var(--surface-2);border-radius:8px}
+      /* contact */
+      .window-body .contact-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 8px;
+        background: var(--tomato);
+        color: #000;
+        border: 2px solid var(--edge);
+        border-radius: 10px;
+        padding: 13px 20px;
+        font-weight: 800;
+        letter-spacing: 0.05em;
+        text-decoration: none;
+        box-shadow: 4px 4px 0 var(--shadow-col);
+      }
+      .window-body .contact-cta:hover {
+        background: var(--tomato-deep);
+        color: #000;
+        transform: translate(-1px, -1px);
+        box-shadow: 5px 5px 0 var(--shadow-col);
+      }
+      .contact-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-top: 18px;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .contact-grid div {
+        display: flex;
+        gap: 10px;
+      }
+      .contact-grid b {
+        color: var(--text);
+        min-width: 80px;
+        font-weight: 800;
+      }
 
-/* ================================================================
+      /* scrollbar */
+      .window-body::-webkit-scrollbar {
+        width: 12px;
+      }
+      .window-body::-webkit-scrollbar-track {
+        background: var(--surface-2);
+      }
+      .window-body::-webkit-scrollbar-thumb {
+        background: var(--edge);
+        border: 3px solid var(--surface-2);
+        border-radius: 8px;
+      }
+
+      /* ================================================================
    RESPONSIVE
    ================================================================ */
-@media (max-width:560px){
-  .dock{gap:6px;padding:8px;bottom:14px;width:calc(100vw - 24px);justify-content:space-between;border-radius:14px}
-  .dock-btn{min-width:0;flex:1;padding:9px 4px;font-size:10px}
-  .dock-btn .ico,.dock-btn .ico svg{width:22px;height:22px}
-  .window-body{max-height:56vh}
-}
+      @media (max-width: 560px) {
+        .dock {
+          gap: 6px;
+          padding: 8px;
+          bottom: 14px;
+          width: calc(100vw - 24px);
+          justify-content: space-between;
+          border-radius: 14px;
+        }
+        .dock-btn {
+          min-width: 0;
+          flex: 1;
+          padding: 9px 4px;
+          font-size: 10px;
+        }
+        .dock-btn .ico,
+        .dock-btn .ico svg {
+          width: 22px;
+          height: 22px;
+        }
+        .window-body {
+          max-height: 56vh;
+        }
+      }
 
-@media (prefers-reduced-motion:reduce){
-  *{animation-duration:.001s!important;animation-delay:0s!important;transition:none!important}
-}
-</style>
-</head>
-<body>
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation-duration: 0.001s !important;
+          animation-delay: 0s !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ===================== DARK-MODE TOGGLE ===================== -->
+    <button
+      class="theme-toggle"
+      id="themeToggle"
+      aria-label="Toggle dark mode"
+      title="Toggle dark mode"
+    >
+      <!-- sun (shown in light mode) -->
+      <svg
+        class="sun"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <circle cx="12" cy="12" r="4.5" />
+        <path
+          d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8l1.8-1.8M18 6l1.8-1.8"
+        />
+      </svg>
+      <!-- moon (shown in dark mode) -->
+      <svg
+        class="moon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z" />
+      </svg>
+    </button>
 
-<!-- ===================== DARK-MODE TOGGLE ===================== -->
-<button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">
-  <!-- sun (shown in light mode) -->
-  <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8l1.8-1.8M18 6l1.8-1.8"/>
-  </svg>
-  <!-- moon (shown in dark mode) -->
-  <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/>
-  </svg>
-</button>
+    <!-- ===================== DESKTOP / HERO ===================== -->
+    <main class="desktop">
+      <div class="hero">
+        <h1 class="hi">Hi! I'm <em>Lenny</em></h1>
+        <div class="role">Software Developer</div>
 
-<!-- ===================== DESKTOP / HERO ===================== -->
-<main class="desktop">
-  <div class="hero">
-    <h1 class="hi">Hi! I'm <em>Lenny</em></h1>
-    <div class="role">Software Developer</div>
-
-    <!-- ===================== DOCK (NAV) =====================
+        <!-- ===================== DOCK (NAV) =====================
          The little icons here are original drawings in the spirit of the
          reference site. To use your own image instead, replace a button's
          <span class="ico">...svg...</span> with:
             <span class="ico"><img src="my-icon.png" alt=""></span>
     ================================================================= -->
-    <nav class="dock" aria-label="Open a window">
-  <button class="dock-btn" data-window="about">
-    <span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></span>About</button>
-  <button class="dock-btn" data-window="links">
-    <span class="ico"><svg viewBox="0 0 24 24"><path d="M9.5 14.5l5-5"/><path d="M11 7.5L12.7 5.8a3.8 3.8 0 015.4 5.4L16.5 12.8"/><path d="M13 16.5l-1.7 1.7a3.8 3.8 0 01-5.4-5.4L7.5 11.2"/></svg></span>Links</button>
-  <button class="dock-btn" data-window="work">
-    <span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6.5A2.5 2.5 0 0111.5 4h1A2.5 2.5 0 0115 6.5V8"/><path d="M3 13h18"/></svg></span>Work</button>
-  <button class="dock-btn" data-window="faq">
-    <span class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h16a1 1 0 011 1v9a1 1 0 01-1 1H10l-4.5 4v-4H4a1 1 0 01-1-1V6a1 1 0 011-1z"/><path d="M9.6 9.2a2.4 2.4 0 012.4-1.7c1.3 0 2.4.9 2.4 2.1 0 1.8-2.4 1.6-2.4 3.2" fill="none"/><circle cx="12" cy="14.6" r=".1" stroke-width="2"/></svg></span>FAQ</button>
-  <button class="dock-btn" data-window="contact">
-    <span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></span>Contact</button>
-    </nav>
-  </div>
-</main>
+        <nav class="dock" aria-label="Open a window">
+          <button class="dock-btn" data-window="about">
+            <span class="ico"
+              ><svg viewBox="0 0 24 24">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" /></svg></span
+            >About
+          </button>
+          <button class="dock-btn" data-window="links">
+            <span class="ico"
+              ><svg viewBox="0 0 24 24">
+                <path d="M9.5 14.5l5-5" />
+                <path d="M11 7.5L12.7 5.8a3.8 3.8 0 015.4 5.4L16.5 12.8" />
+                <path
+                  d="M13 16.5l-1.7 1.7a3.8 3.8 0 01-5.4-5.4L7.5 11.2"
+                /></svg></span
+            >Links
+          </button>
+          <button class="dock-btn" data-window="work">
+            <span class="ico"
+              ><svg viewBox="0 0 24 24">
+                <rect x="3" y="8" width="18" height="12" rx="2" />
+                <path d="M9 8V6.5A2.5 2.5 0 0111.5 4h1A2.5 2.5 0 0115 6.5V8" />
+                <path d="M3 13h18" /></svg></span
+            >Work
+          </button>
+          <button class="dock-btn" data-window="faq">
+            <span class="ico"
+              ><svg viewBox="0 0 24 24">
+                <path
+                  d="M4 5h16a1 1 0 011 1v9a1 1 0 01-1 1H10l-4.5 4v-4H4a1 1 0 01-1-1V6a1 1 0 011-1z"
+                />
+                <path
+                  d="M9.6 9.2a2.4 2.4 0 012.4-1.7c1.3 0 2.4.9 2.4 2.1 0 1.8-2.4 1.6-2.4 3.2"
+                  fill="none"
+                />
+                <circle cx="12" cy="14.6" r=".1" stroke-width="2" /></svg></span
+            >FAQ
+          </button>
+          <button class="dock-btn" data-window="contact">
+            <span class="ico"
+              ><svg viewBox="0 0 24 24">
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path d="M3.5 7l8.5 6 8.5-6" /></svg></span
+            >Contact
+          </button>
+        </nav>
+      </div>
+    </main>
 
-<!-- =================================================================
+    <!-- =================================================================
      WINDOWS
      Each <section class="window"> is one pop-up. Edit the text inside
      the .window-body — that's your content. Leave the .titlebar and
@@ -296,208 +858,363 @@ body.dark .theme-toggle .moon{display:block}
      The window's name shows top-left; the [x] top-right closes it.
      ================================================================= -->
 
-<!-- ===== ABOUT ===== -->
-<section class="window" id="win-about" data-window="about" style="top:80px;left:120px">
-  <div class="titlebar">
-    <span class="title">About</span>
-    <button class="win-close" data-close aria-label="Close">✕</button>
-  </div>
-  <div class="window-body">
-    <h2>About <span class="accent">Lenny</span></h2>
-    <div class="sub">// who, what, why</div>
-    <!-- EDIT: write your intro here -->
-    <p>I'm Lenny — a software developer who likes building things that are fast, friendly, and a little bit fun. This is the part where you tell people what you do and what you're into.</p>
-    <p>Replace this text with your own story: the kind of work you enjoy, the tech you reach for, and what you're working on right now.</p>
-    <hr class="divider" />
-    <p><b>Currently:</b> <!-- EDIT -->building cool stuff.<br/>
-       <b>Based in:</b> <!-- EDIT -->Somewhere nice.<br/>
-       <b>Loves:</b> <!-- EDIT -->clean code, good coffee.</p>
-  </div>
-</section>
-
-<!-- ===== LINKS ===== -->
-<section class="window" id="win-links" data-window="links" style="top:110px;left:200px">
-  <div class="titlebar">
-    <span class="title">Links</span>
-    <button class="win-close" data-close aria-label="Close">✕</button>
-  </div>
-  <div class="window-body">
-    <h2>Find me <span class="accent">online</span></h2>
-    <div class="sub">// opens in a new tab</div>
-    <!-- EDIT: change href="#" to your real profile URLs -->
-    <ul class="linklist">
-      <li><a href="#" target="_blank" rel="noopener">GitHub <span class="arr">↗</span></a></li>
-      <li><a href="#" target="_blank" rel="noopener">LinkedIn <span class="arr">↗</span></a></li>
-      <li><a href="#" target="_blank" rel="noopener">Twitter / X <span class="arr">↗</span></a></li>
-      <li><a href="#" target="_blank" rel="noopener">Blog <span class="arr">↗</span></a></li>
-    </ul>
-  </div>
-</section>
-
-<!-- ===== WORK ===== -->
-<section class="window" id="win-work" data-window="work" style="top:70px;left:280px">
-  <div class="titlebar">
-    <span class="title">Work</span>
-    <button class="win-close" data-close aria-label="Close">✕</button>
-  </div>
-  <div class="window-body">
-    <h2>Selected <span class="accent">work</span></h2>
-    <div class="sub">// projects & things I've shipped</div>
-    <!-- EDIT: duplicate a .work-item block for each project -->
-    <div class="work">
-      <div class="work-item">
-        <div class="top"><h3>Project One</h3><span class="yr">2026</span></div>
-        <p>A short description of what it is and what you did. One or two lines is plenty.</p>
-        <div class="tags"><span class="tag">React</span><span class="tag">Node</span><span class="tag">Postgres</span></div>
+    <!-- ===== ABOUT ===== -->
+    <section
+      class="window"
+      id="win-about"
+      data-window="about"
+      style="top: 80px; left: 120px"
+    >
+      <div class="titlebar">
+        <span class="title">About</span>
+        <button class="win-close" data-close aria-label="Close">✕</button>
       </div>
-      <div class="work-item">
-        <div class="top"><h3>Project Two</h3><span class="yr">2025</span></div>
-        <p>Another project. Mention the problem it solved or the impact it had.</p>
-        <div class="tags"><span class="tag">TypeScript</span><span class="tag">Next.js</span></div>
+      <div class="window-body about-body">
+        <!-- STATIC TOP: photo + name (does not scroll) -->
+        <div class="profile-header">
+          <div class="avatar">
+            <!-- EDIT: replace the text below with your photo, e.g.
+                 <img src="me.jpg" alt="Lennart Doiron" /> -->
+            Add photo
+          </div>
+          <div class="profile-meta">
+            <div class="namerow">
+              <span class="fullname">Lennart Doiron</span>
+              <span class="nick">“Lenny”</span>
+            </div>
+            <!-- EDIT: one line under your name -->
+            <div class="tagline">Software Developer</div>
+          </div>
+        </div>
+
+        <!-- SCROLLABLE BOTTOM -->
+        <div class="about-scroll">
+          <div class="about-section">
+            <h3>Education</h3>
+            <!-- EDIT: add your education here -->
+            <p>Your degree / school — Year</p>
+            <p>Another course or certification — Year</p>
+          </div>
+          <div class="about-section">
+            <h3>Interests</h3>
+            <!-- EDIT: add your interests here -->
+            <p>What you like building, hobbies, things you're into.</p>
+            <p>Add as many lines as you want — this area scrolls.</p>
+          </div>
+        </div>
       </div>
-    </div>
-  </div>
-</section>
+    </section>
 
-<!-- ===== FAQ ===== -->
-<section class="window" id="win-faq" data-window="faq" style="top:130px;left:360px">
-  <div class="titlebar">
-    <span class="title">FAQ</span>
-    <button class="win-close" data-close aria-label="Close">✕</button>
-  </div>
-  <div class="window-body">
-    <h2>Frequently <span class="accent">asked</span></h2>
-    <div class="sub">// click a question to expand</div>
-    <!-- EDIT: each <details> is one Q&A -->
-    <div class="faq">
-      <details open>
-        <summary>What do you build? <span class="plus">+</span></summary>
-        <p>Write your answer here — the kinds of apps, sites, or systems you work on.</p>
-      </details>
-      <details>
-        <summary>Are you available for work? <span class="plus">+</span></summary>
-        <p>Let people know if you're open to freelance, full-time, or collaborations.</p>
-      </details>
-      <details>
-        <summary>What's your stack? <span class="plus">+</span></summary>
-        <p>List the languages, frameworks, and tools you love most.</p>
-      </details>
-    </div>
-  </div>
-</section>
+    <!-- ===== LINKS ===== -->
+    <section
+      class="window"
+      id="win-links"
+      data-window="links"
+      style="top: 110px; left: 200px"
+    >
+      <div class="titlebar">
+        <span class="title">Links</span>
+        <button class="win-close" data-close aria-label="Close">✕</button>
+      </div>
+      <div class="window-body">
+        <div class="sub">clicking any of the links will open a new tab</div>
+        <!-- EDIT: change each href="#" to your real profile URL.
+             To use a real logo image, replace the text inside
+             <span class="link-ico"> with: <img src="github.png" alt="" /> -->
+        <ul class="linklist">
+          <li>
+            <a href="#" target="_blank" rel="noopener">
+              <span class="link-ico">GH</span>
+              <span class="meta">GitHub<small>github.com/yourname</small></span>
+              <span class="arr">↗</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" target="_blank" rel="noopener">
+              <span class="link-ico">in</span>
+              <span class="meta"
+                >LinkedIn<small>linkedin.com/in/yourname</small></span
+              >
+              <span class="arr">↗</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" target="_blank" rel="noopener">
+              <span class="link-ico">+</span>
+              <span class="meta">Add a link<small>placeholder</small></span>
+              <span class="arr">↗</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
 
-<!-- ===== CONTACT ===== -->
-<section class="window" id="win-contact" data-window="contact" style="top:100px;left:440px">
-  <div class="titlebar">
-    <span class="title">Contact</span>
-    <button class="win-close" data-close aria-label="Close">✕</button>
-  </div>
-  <div class="window-body">
-    <h2>Say <span class="accent">hello</span></h2>
-    <div class="sub">// yayy mail!</div>
-    <!-- EDIT: put your real email in BOTH the mailto and the visible text -->
-    <p>Got a project, a question, or just want to chat? I'd love to hear from you.</p>
-    <a class="contact-cta" href="mailto:you@example.com">✉ Send me an email</a>
-    <div class="contact-grid">
-      <div><b>Email</b> you@example.com</div>
-      <div><b>Location</b> Somewhere nice</div>
-      <div><b>Hours</b> Mon–Fri, mostly</div>
-    </div>
-  </div>
-</section>
+    <!-- ===== WORK ===== -->
+    <section
+      class="window"
+      id="win-work"
+      data-window="work"
+      style="top: 70px; left: 280px"
+    >
+      <div class="titlebar">
+        <span class="title">Work</span>
+        <button class="win-close" data-close aria-label="Close">✕</button>
+      </div>
+      <div class="window-body">
+        <div class="sub">projects &amp; things I've shipped</div>
+        <!-- EDIT: duplicate a .work-item block for each project -->
+        <div class="work">
+          <div class="work-item">
+            <div class="top">
+              <h3>Project One</h3>
+              <span class="yr">2026</span>
+            </div>
+            <p>
+              A short description of what it is and what you did. One or two
+              lines is plenty.
+            </p>
+            <div class="tags">
+              <span class="tag">React</span><span class="tag">Node</span
+              ><span class="tag">Postgres</span>
+            </div>
+          </div>
+          <div class="work-item">
+            <div class="top">
+              <h3>Project Two</h3>
+              <span class="yr">2025</span>
+            </div>
+            <p>
+              Another project. Mention the problem it solved or the impact it
+              had.
+            </p>
+            <div class="tags">
+              <span class="tag">TypeScript</span
+              ><span class="tag">Next.js</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-<script>
-/* ================================================================
+    <!-- ===== FAQ ===== -->
+    <section
+      class="window"
+      id="win-faq"
+      data-window="faq"
+      style="top: 130px; left: 360px"
+    >
+      <div class="titlebar">
+        <span class="title">FAQ</span>
+        <button class="win-close" data-close aria-label="Close">✕</button>
+      </div>
+      <div class="window-body faq-body">
+        <div class="sub">click a question to expand</div>
+        <!-- EDIT: each <details> is one Q&A. The <svg> is the up/down arrow —
+             leave it as-is; just change the question and answer text. -->
+        <div class="faq">
+          <details open>
+            <summary>
+              Question one?
+              <span class="chev"
+                ><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></svg
+              ></span>
+            </summary>
+            <p>Write your answer here.</p>
+          </details>
+          <details>
+            <summary>
+              Question two?
+              <span class="chev"
+                ><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></svg
+              ></span>
+            </summary>
+            <p>Write your answer here.</p>
+          </details>
+          <details>
+            <summary>
+              Question three?
+              <span class="chev"
+                ><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></svg
+              ></span>
+            </summary>
+            <p>Write your answer here.</p>
+          </details>
+          <details>
+            <summary>
+              Question four?
+              <span class="chev"
+                ><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></svg
+              ></span>
+            </summary>
+            <p>Write your answer here.</p>
+          </details>
+          <details>
+            <summary>
+              Question five?
+              <span class="chev"
+                ><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></svg
+              ></span>
+            </summary>
+            <p>Write your answer here.</p>
+          </details>
+          <details>
+            <summary>
+              Question six?
+              <span class="chev"
+                ><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></svg
+              ></span>
+            </summary>
+            <p>Write your answer here.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section
+      class="window"
+      id="win-contact"
+      data-window="contact"
+      style="top: 100px; left: 440px"
+    >
+      <div class="titlebar">
+        <span class="title">Contact</span>
+        <button class="win-close" data-close aria-label="Close">✕</button>
+      </div>
+      <div class="window-body">
+        <!-- EDIT: put your real email in BOTH the mailto and the visible text -->
+        <p>
+          Got a project, a question, or just want to chat? I'd love to hear from
+          you.
+        </p>
+        <a class="contact-cta" href="mailto:you@example.com"
+          >✉ Send me an email</a
+        >
+        <div class="contact-grid">
+          <div><b>Email</b> you@example.com</div>
+          <div><b>Location</b> Somewhere nice</div>
+          <div><b>Hours</b> Mon–Fri, mostly</div>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      /* ================================================================
    DARK MODE  (persists choice in localStorage)
    ================================================================ */
-const toggle = document.getElementById('themeToggle');
-if(localStorage.getItem('theme') === 'dark') document.body.classList.add('dark');
-toggle.addEventListener('click', ()=>{
-  document.body.classList.toggle('dark');
-  localStorage.setItem('theme', document.body.classList.contains('dark') ? 'dark' : 'light');
-});
+      const toggle = document.getElementById("themeToggle");
+      if (localStorage.getItem("theme") === "dark")
+        document.body.classList.add("dark");
+      toggle.addEventListener("click", () => {
+        document.body.classList.toggle("dark");
+        localStorage.setItem(
+          "theme",
+          document.body.classList.contains("dark") ? "dark" : "light",
+        );
+      });
 
-/* ================================================================
+      /* ================================================================
    WINDOW MANAGER  — open / close / focus / drag
    ================================================================ */
-let zTop = 100;
-function focusWin(win){ zTop += 1; win.style.zIndex = zTop; }
+      let zTop = 100;
+      function focusWin(win) {
+        zTop += 1;
+        win.style.zIndex = zTop;
+      }
 
-function openWin(name){
-  const win = document.querySelector('.window[data-window="'+name+'"]');
-  const btn = document.querySelector('.dock-btn[data-window="'+name+'"]');
-  if(!win) return;
-  if(!win.classList.contains('show')){
-    win.classList.add('show');
-    btn && btn.classList.add('open');
-  }
-  focusWin(win);
-}
-function closeWin(win){
-  win.classList.remove('show');
-  const name = win.getAttribute('data-window');
-  const btn = document.querySelector('.dock-btn[data-window="'+name+'"]');
-  btn && btn.classList.remove('open');
-}
+      function openWin(name) {
+        const win = document.querySelector(
+          '.window[data-window="' + name + '"]',
+        );
+        const btn = document.querySelector(
+          '.dock-btn[data-window="' + name + '"]',
+        );
+        if (!win) return;
+        if (!win.classList.contains("show")) {
+          win.classList.add("show");
+          btn && btn.classList.add("open");
+        }
+        focusWin(win);
+      }
+      function closeWin(win) {
+        win.classList.remove("show");
+        const name = win.getAttribute("data-window");
+        const btn = document.querySelector(
+          '.dock-btn[data-window="' + name + '"]',
+        );
+        btn && btn.classList.remove("open");
+      }
 
-/* dock buttons */
-document.querySelectorAll('.dock-btn').forEach(btn=>{
-  btn.addEventListener('click', ()=> openWin(btn.dataset.window));
-});
+      /* dock buttons */
+      document.querySelectorAll(".dock-btn").forEach((btn) => {
+        btn.addEventListener("click", () => openWin(btn.dataset.window));
+      });
 
-/* per-window wiring: close, focus-on-click, drag */
-document.querySelectorAll('.window').forEach(win=>{
-  win.addEventListener('mousedown', ()=> focusWin(win));
+      /* per-window wiring: close, focus-on-click, drag */
+      document.querySelectorAll(".window").forEach((win) => {
+        win.addEventListener("mousedown", () => focusWin(win));
 
-  win.querySelector('[data-close]').addEventListener('click', e=>{
-    e.stopPropagation();
-    closeWin(win);
-  });
+        win.querySelector("[data-close]").addEventListener("click", (e) => {
+          e.stopPropagation();
+          closeWin(win);
+        });
 
-  const bar = win.querySelector('.titlebar');
-  let dragging=false, offX=0, offY=0;
+        const bar = win.querySelector(".titlebar");
+        let dragging = false,
+          offX = 0,
+          offY = 0;
 
-  function down(e){
-    if(e.target.closest('[data-close]')) return;
-    dragging=true;
-    const p = pt(e);
-    const r = win.getBoundingClientRect();
-    offX = p.x - r.left; offY = p.y - r.top;
-    focusWin(win);
-    e.preventDefault();
-  }
-  function move(e){
-    if(!dragging) return;
-    const p = pt(e);
-    let x = p.x - offX, y = p.y - offY;
-    x = Math.max(4, Math.min(x, window.innerWidth  - 80));
-    y = Math.max(4, Math.min(y, window.innerHeight - 60));
-    win.style.left = x+'px';
-    win.style.top  = y+'px';
-  }
-  function up(){ dragging=false; }
+        function down(e) {
+          if (e.target.closest("[data-close]")) return;
+          dragging = true;
+          const p = pt(e);
+          const r = win.getBoundingClientRect();
+          offX = p.x - r.left;
+          offY = p.y - r.top;
+          focusWin(win);
+          e.preventDefault();
+        }
+        function move(e) {
+          if (!dragging) return;
+          const p = pt(e);
+          let x = p.x - offX,
+            y = p.y - offY;
+          x = Math.max(4, Math.min(x, window.innerWidth - 80));
+          y = Math.max(4, Math.min(y, window.innerHeight - 60));
+          win.style.left = x + "px";
+          win.style.top = y + "px";
+        }
+        function up() {
+          dragging = false;
+        }
 
-  bar.addEventListener('mousedown', down);
-  window.addEventListener('mousemove', move);
-  window.addEventListener('mouseup', up);
-  bar.addEventListener('touchstart', down, {passive:false});
-  window.addEventListener('touchmove', move, {passive:false});
-  window.addEventListener('touchend', up);
+        bar.addEventListener("mousedown", down);
+        window.addEventListener("mousemove", move);
+        window.addEventListener("mouseup", up);
+        bar.addEventListener("touchstart", down, { passive: false });
+        window.addEventListener("touchmove", move, { passive: false });
+        window.addEventListener("touchend", up);
 
-  function pt(e){ const t = e.touches ? e.touches[0] : e; return {x:t.clientX, y:t.clientY}; }
-});
+        function pt(e) {
+          const t = e.touches ? e.touches[0] : e;
+          return { x: t.clientX, y: t.clientY };
+        }
+      });
 
-/* Esc closes the top-most open window */
-document.addEventListener('keydown', e=>{
-  if(e.key!=='Escape') return;
-  const open = [...document.querySelectorAll('.window.show')]
-    .sort((a,b)=> (+b.style.zIndex||0)-(+a.style.zIndex||0));
-  if(open[0]) closeWin(open[0]);
-});
+      /* Esc closes the top-most open window */
+      document.addEventListener("keydown", (e) => {
+        if (e.key !== "Escape") return;
+        const open = [...document.querySelectorAll(".window.show")].sort(
+          (a, b) => (+b.style.zIndex || 0) - (+a.style.zIndex || 0),
+        );
+        if (open[0]) closeWin(open[0]);
+      });
 
-/* open About on first load so the desktop isn't empty
+      /* open About on first load so the desktop isn't empty
    (delete this line to start with a clean desktop) */
-window.addEventListener('load', ()=> setTimeout(()=> openWin('about'), 600));
-</script>
-</body>
+      window.addEventListener("load", () =>
+        setTimeout(() => openWin("about"), 600),
+      );
+    </script>
+  </body>
 </html>
