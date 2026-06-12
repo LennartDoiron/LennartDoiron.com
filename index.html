@@ -792,14 +792,18 @@
         font-weight: 800;
       }
 
-      /* scrollbar */
-      .window-body::-webkit-scrollbar {
+      /* scrollbar — .about-scroll is the About window's inner scroll
+         region (its .window-body doesn't scroll), so style it too */
+      .window-body::-webkit-scrollbar,
+      .about-scroll::-webkit-scrollbar {
         width: 12px;
       }
-      .window-body::-webkit-scrollbar-track {
+      .window-body::-webkit-scrollbar-track,
+      .about-scroll::-webkit-scrollbar-track {
         background: var(--surface-2);
       }
-      .window-body::-webkit-scrollbar-thumb {
+      .window-body::-webkit-scrollbar-thumb,
+      .about-scroll::-webkit-scrollbar-thumb {
         background: var(--edge);
         border: 3px solid var(--surface-2);
         border-radius: 8px;
@@ -1065,8 +1069,7 @@
                 ><img
                   class="ico-light"
                   src="icons/github_logo_lighttheme.png"
-                  alt="GitHub"
-                /><img
+                  alt="GitHub" /><img
                   class="ico-dark"
                   src="icons/github_logo_darktheme.png"
                   alt="GitHub"
@@ -1083,9 +1086,13 @@
               target="_blank"
               rel="noopener"
             >
-              <span class="link-ico"><img src="icons/linkedin_logo.png" alt="LinkedIn" /></span>
+              <span class="link-ico"
+                ><img src="icons/linkedin_logo.png" alt="LinkedIn"
+              /></span>
               <span class="meta"
-                >LinkedIn<small>linkedin.com/in/lennart-doiron-2b103b296</small></span
+                >LinkedIn<small
+                  >linkedin.com/in/lennart-doiron-2b103b296</small
+                ></span
               >
               <span class="arr">↗</span>
             </a>
@@ -1093,7 +1100,9 @@
           <li>
             <a href="#" target="_blank" rel="noopener">
               <span class="link-ico">+</span>
-              <span class="meta">Placeholder link<small>placeholder</small></span>
+              <span class="meta"
+                >Placeholder link<small>placeholder</small></span
+              >
               <span class="arr">↗</span>
             </a>
           </li>
@@ -1471,8 +1480,14 @@
         const pad = 4;
         let x = parseFloat(win.style.left) || 0;
         let y = parseFloat(win.style.top) || 0;
-        x = Math.max(pad, Math.min(x, window.innerWidth - win.offsetWidth - pad));
-        y = Math.max(pad, Math.min(y, window.innerHeight - win.offsetHeight - pad));
+        x = Math.max(
+          pad,
+          Math.min(x, window.innerWidth - win.offsetWidth - pad),
+        );
+        y = Math.max(
+          pad,
+          Math.min(y, window.innerHeight - win.offsetHeight - pad),
+        );
         win.style.left = x + "px";
         win.style.top = y + "px";
       }
@@ -1498,7 +1513,10 @@
         focusWin(win);
       }
       function closeWin(win) {
-        if (!win.classList.contains("show") || win.classList.contains("closing"))
+        if (
+          !win.classList.contains("show") ||
+          win.classList.contains("closing")
+        )
           return;
         const name = win.getAttribute("data-window");
         const btn = document.querySelector(
@@ -1520,7 +1538,11 @@
         const win = document.querySelector(
           '.window[data-window="' + name + '"]',
         );
-        if (win && win.classList.contains("show") && !win.classList.contains("closing"))
+        if (
+          win &&
+          win.classList.contains("show") &&
+          !win.classList.contains("closing")
+        )
           closeWin(win);
         else openWin(name);
       }
@@ -1755,6 +1777,18 @@
           mouse.y = e.clientY;
           wake();
         });
+        // touch drags: the browser claims the gesture after the first
+        // pointer event and stops firing pointermove, so follow the
+        // finger with touchmove as well (passive — we never block scroll)
+        window.addEventListener(
+          "touchmove",
+          (e) => {
+            mouse.x = e.touches[0].clientX;
+            mouse.y = e.touches[0].clientY;
+            wake();
+          },
+          { passive: true },
+        );
         // when the pointer leaves (or a touch ends), let the dots relax
         document.documentElement.addEventListener("pointerleave", () => {
           mouse.x = mouse.y = -1e4;
@@ -1781,7 +1815,6 @@
         readColors();
         resize();
       })();
-
     </script>
   </body>
 </html>
