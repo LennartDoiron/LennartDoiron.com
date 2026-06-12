@@ -1800,6 +1800,21 @@
             wake();
           }
         });
+        // a touch drag the browser claims ends in pointercancel (no
+        // pointerup), so the touchmove tracking above also needs these
+        // to know the finger lifted — otherwise the dots stay excited
+        window.addEventListener("pointercancel", () => {
+          mouse.x = mouse.y = -1e4;
+          wake();
+        });
+        function touchDone(e) {
+          if (e.touches.length === 0) {
+            mouse.x = mouse.y = -1e4;
+            wake();
+          }
+        }
+        window.addEventListener("touchend", touchDone);
+        window.addEventListener("touchcancel", touchDone);
 
         // the dot + accent colors change with the theme
         new MutationObserver(() => {
