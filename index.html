@@ -90,13 +90,28 @@
           color 0.35s ease;
       }
 
+      /* mouse-reactive dot grid — a canvas that redraws the same 22px dot
+         pattern as the body background, so the dots can be pushed around by
+         the cursor. While it's running, the CSS pattern is hidden (the
+         has-bg-canvas class) so the dots aren't doubled; with JS off or
+         reduced motion, the static CSS pattern stays as the fallback. */
+      #bgDots {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+      }
+      body.has-bg-canvas {
+        background-image: none;
+      }
+
       /* soft vignette + faux grain for atmosphere */
       body::before {
         content: "";
         position: fixed;
         inset: 0;
         pointer-events: none;
-        z-index: 0;
+        z-index: 1;
         background: radial-gradient(
           120% 120% at 50% 0%,
           transparent 55%,
@@ -114,7 +129,8 @@
       }
 
       /* ================================================================
-   DARK-MODE TOGGLE  (top-left, the only chrome on the page)
+   TOP-LEFT CHROME  — dark-mode toggle + mute button
+   (the mute button shares .theme-toggle's styles, offset to the right)
    ================================================================ */
       .theme-toggle {
         position: fixed;
@@ -158,6 +174,19 @@
         display: none;
       }
       body.dark .theme-toggle .moon {
+        display: block;
+      }
+
+      .sound-toggle {
+        left: 76px; /* 18px edge + 46px theme button + 12px gap */
+      }
+      .sound-toggle .spk-off {
+        display: none;
+      }
+      body.muted .sound-toggle .spk-on {
+        display: none;
+      }
+      body.muted .sound-toggle .spk-off {
         display: block;
       }
 
@@ -820,6 +849,9 @@
     </style>
   </head>
   <body>
+    <!-- mouse-reactive background dots (see the #bgDots script) -->
+    <canvas id="bgDots" aria-hidden="true"></canvas>
+
     <!-- ===================== DARK-MODE TOGGLE ===================== -->
     <button
       class="theme-toggle"
@@ -853,6 +885,42 @@
         stroke-linejoin="round"
       >
         <path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z" />
+      </svg>
+    </button>
+
+    <!-- ===================== MUTE TOGGLE ===================== -->
+    <button
+      class="theme-toggle sound-toggle"
+      id="muteToggle"
+      aria-label="Mute sound effects"
+      title="Mute sound effects"
+    >
+      <!-- speaker (sound on) -->
+      <svg
+        class="spk-on"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M11 5L6 9H3v6h3l5 4z" />
+        <path d="M15.5 8.5a5 5 0 010 7" />
+        <path d="M18.5 6a9 9 0 010 12" />
+      </svg>
+      <!-- speaker with X (muted) -->
+      <svg
+        class="spk-off"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M11 5L6 9H3v6h3l5 4z" />
+        <path d="M16.5 9.5l5 5M21.5 9.5l-5 5" />
       </svg>
     </button>
 
@@ -1227,6 +1295,9 @@
 
       function sfxCtx() {
         if (!interacted) return null;
+        // every sound effect asks for the context here, so muting is
+        // just refusing to hand it out
+        if (document.body.classList.contains("muted")) return null;
         if (!audioCtx)
           audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         if (audioCtx.state === "suspended") audioCtx.resume();
@@ -1360,6 +1431,28 @@
         const dark = document.body.classList.contains("dark");
         localStorage.setItem("theme", dark ? "dark" : "light");
         sfxTheme(dark);
+      });
+
+      /* ================================================================
+   MUTE  (persists choice in localStorage)
+   ================================================================ */
+      const muteToggle = document.getElementById("muteToggle");
+      function syncMuteLabel() {
+        const label = document.body.classList.contains("muted")
+          ? "Unmute sound effects"
+          : "Mute sound effects";
+        muteToggle.setAttribute("aria-label", label);
+        muteToggle.title = label;
+      }
+      if (localStorage.getItem("muted") === "1")
+        document.body.classList.add("muted");
+      syncMuteLabel();
+      muteToggle.addEventListener("click", () => {
+        const muted = document.body.classList.toggle("muted");
+        localStorage.setItem("muted", muted ? "1" : "0");
+        syncMuteLabel();
+        // little confirmation blip when sound comes back on
+        if (!muted) bloop(440, 740, 0.2, 0.2);
       });
 
       /* ================================================================
@@ -1504,6 +1597,190 @@
         );
         if (open[0]) closeWin(open[0]);
       });
+
+      /* ================================================================
+   MOUSE-REACTIVE BACKGROUND DOTS
+   The #bgDots canvas redraws the same 22px dot grid as the old CSS
+   pattern, but dots near the cursor get magnetically shoved away,
+   swell a little, and tint toward the accent color — then spring
+   back home when the cursor moves on.
+
+   Performance notes: the full grid is painted once onto an offscreen
+   "static" layer; each frame just stamps that image and redraws only
+   the handful of dots currently moving (the `active` set). The rAF
+   loop stops entirely once every dot has settled.
+   ================================================================ */
+      (function () {
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        const canvas = document.getElementById("bgDots");
+        if (!canvas || !canvas.getContext) return;
+        const ctx = canvas.getContext("2d");
+        document.body.classList.add("has-bg-canvas");
+
+        const GAP = 22; // grid spacing — matches the old CSS pattern
+        const DOT_R = 1; // dot radius at rest
+        const RADIUS = 130; // how far the cursor's influence reaches
+        const PUSH = 2.4; // how hard dots get shoved
+        const SPRING = 0.1; // pull back toward home
+        const FRICTION = 0.8;
+
+        let w, h, dpr, cols, rows, dots, dotColor, accentColor;
+        const staticLayer = document.createElement("canvas");
+        const mouse = { x: -1e4, y: -1e4 };
+        const active = new Set();
+        let running = false;
+
+        function readColors() {
+          const cs = getComputedStyle(document.body);
+          dotColor = cs.getPropertyValue("--dot").trim();
+          accentColor = cs.getPropertyValue("--tomato").trim();
+        }
+
+        function paintStatic() {
+          const sctx = staticLayer.getContext("2d");
+          sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          sctx.clearRect(0, 0, w, h);
+          sctx.fillStyle = dotColor;
+          sctx.beginPath();
+          for (const d of dots) {
+            sctx.moveTo(d.hx + DOT_R, d.hy);
+            sctx.arc(d.hx, d.hy, DOT_R, 0, Math.PI * 2);
+          }
+          sctx.fill();
+        }
+
+        function resize() {
+          w = innerWidth;
+          h = innerHeight;
+          dpr = Math.min(devicePixelRatio || 1, 2);
+          canvas.width = staticLayer.width = w * dpr;
+          canvas.height = staticLayer.height = h * dpr;
+          canvas.style.width = w + "px";
+          canvas.style.height = h + "px";
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          cols = Math.ceil(w / GAP) + 1;
+          rows = Math.ceil(h / GAP) + 1;
+          dots = [];
+          // home positions match the CSS pattern: circle at 1px 1px, 22px tile
+          for (let j = 0; j < rows; j++)
+            for (let i = 0; i < cols; i++) {
+              const hx = 1 + i * GAP,
+                hy = 1 + j * GAP;
+              dots.push({ hx, hy, x: hx, y: hy, vx: 0, vy: 0 });
+            }
+          active.clear();
+          paintStatic();
+          composite();
+        }
+
+        /* one full frame: static layer, minus the home cells of moving
+           dots, plus those dots drawn at their displaced positions */
+        function composite() {
+          ctx.clearRect(0, 0, w, h);
+          ctx.drawImage(staticLayer, 0, 0, w, h);
+          for (const d of active)
+            ctx.clearRect(d.hx - GAP / 2, d.hy - GAP / 2, GAP, GAP);
+          for (const d of active) {
+            const offset = Math.hypot(d.x - d.hx, d.y - d.hy);
+            const dist = Math.hypot(d.x - mouse.x, d.y - mouse.y);
+            const prox = dist < RADIUS ? 1 - dist / RADIUS : 0;
+            // "glow" — how excited the dot looks: full near the cursor,
+            // fading out as it springs the last few px back home
+            const glow = Math.min(1, Math.max(prox, offset / 8));
+            const r = DOT_R + 1.6 * glow;
+            ctx.fillStyle = dotColor;
+            ctx.beginPath();
+            ctx.arc(d.x, d.y, r, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = accentColor;
+            ctx.globalAlpha = glow * 0.9;
+            ctx.beginPath();
+            ctx.arc(d.x, d.y, r, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.globalAlpha = 1;
+          }
+        }
+
+        function frame() {
+          // wake every dot whose grid cell is within reach of the cursor
+          const i0 = Math.max(0, Math.floor((mouse.x - RADIUS) / GAP)),
+            i1 = Math.min(cols - 1, Math.ceil((mouse.x + RADIUS) / GAP)),
+            j0 = Math.max(0, Math.floor((mouse.y - RADIUS) / GAP)),
+            j1 = Math.min(rows - 1, Math.ceil((mouse.y + RADIUS) / GAP));
+          for (let j = j0; j <= j1; j++)
+            for (let i = i0; i <= i1; i++) active.add(dots[j * cols + i]);
+
+          for (const d of active) {
+            const dx = d.x - mouse.x,
+              dy = d.y - mouse.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < RADIUS) {
+              const f = (1 - dist / RADIUS) ** 2 * PUSH;
+              d.vx += (dx / (dist || 1)) * f;
+              d.vy += (dy / (dist || 1)) * f;
+            }
+            d.vx = (d.vx + (d.hx - d.x) * SPRING) * FRICTION;
+            d.vy = (d.vy + (d.hy - d.y) * SPRING) * FRICTION;
+            d.x += d.vx;
+            d.y += d.vy;
+            // settled and out of reach → snap home and go back to sleep
+            if (
+              dist >= RADIUS &&
+              Math.abs(d.x - d.hx) < 0.15 &&
+              Math.abs(d.y - d.hy) < 0.15 &&
+              Math.abs(d.vx) < 0.05 &&
+              Math.abs(d.vy) < 0.05
+            ) {
+              d.x = d.hx;
+              d.y = d.hy;
+              d.vx = d.vy = 0;
+              active.delete(d);
+            }
+          }
+
+          composite();
+          if (active.size) requestAnimationFrame(frame);
+          else running = false;
+        }
+
+        function wake() {
+          if (!running) {
+            running = true;
+            requestAnimationFrame(frame);
+          }
+        }
+
+        window.addEventListener("pointermove", (e) => {
+          mouse.x = e.clientX;
+          mouse.y = e.clientY;
+          wake();
+        });
+        // when the pointer leaves (or a touch ends), let the dots relax
+        document.documentElement.addEventListener("pointerleave", () => {
+          mouse.x = mouse.y = -1e4;
+          wake();
+        });
+        window.addEventListener("pointerup", (e) => {
+          if (e.pointerType !== "mouse") {
+            mouse.x = mouse.y = -1e4;
+            wake();
+          }
+        });
+
+        // the dot + accent colors change with the theme
+        new MutationObserver(() => {
+          readColors();
+          paintStatic();
+          composite();
+        }).observe(document.body, {
+          attributes: true,
+          attributeFilter: ["class"],
+        });
+
+        window.addEventListener("resize", resize);
+        readColors();
+        resize();
+      })();
 
     </script>
   </body>
