@@ -6,11 +6,7 @@
     <title>Lenny Doiron | Computer Science Student</title>
     <meta name="description" content="Lenny Doiron, computer science student." />
 
-    <!--
-      Link preview: what shows up when the site is shared on LinkedIn,
-      Discord, iMessage, etc. The image is link-preview.png in this folder
-      (1200x630). These need full URLs, not relative paths.
-    -->
+    <!-- link preview for when the site gets shared. image is link-preview.png (1200x630), needs full urls -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://lennartdoiron.com/" />
     <meta property="og:title" content="Lenny Doiron | Computer Science Student" />
@@ -30,19 +26,13 @@
     />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <!--
-      The little tab icon. It's a bubble letter "L" in the same blue as the
-      rest of the site, drawn right here as an SVG so I don't need a
-      separate image file.
-    -->
+    <!-- tab icon - blue bubble L, inline svg so theres no extra file -->
     <link
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M24 13v33h19' fill='none' stroke='%231c1a17' stroke-width='19' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M24 13v33h19' fill='none' stroke='%23269cc2' stroke-width='12' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='21' cy='15' r='2.6' fill='%23ffffff' opacity='.9'/%3E%3C/svg%3E"
     />
 
-    <!--
-      Font: Nunito from Google Fonts.
-    -->
+    <!-- font (nunito) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -51,11 +41,7 @@
     />
 
     <style>
-      /*
-        Colors and sizes used across the site. Light mode is the default
-        set, and body.dark below swaps in the dark versions. To change the
-        accent color everywhere, just change --tomato and --tomato-deep.
-      */
+      /* colors/sizes. light is default, body.dark swaps them. change --tomato + --tomato-deep to change the accent */
       :root {
         --bg: #f3e7d0;
         --dot: rgba(28, 26, 23, 0.1);
@@ -118,13 +104,7 @@
           color 0.35s ease;
       }
 
-      /*
-        The dot grid in the background that reacts to your mouse. It's a
-        canvas that draws the same 22px dots as the CSS background above.
-        While the canvas is running I hide the CSS dots (has-bg-canvas) so
-        you don't see them twice. If JavaScript is off or the visitor
-        prefers reduced motion, the plain CSS dots are still there.
-      */
+      /* background dots canvas. hides the css dots while its running (has-bg-canvas), css dots still show if js is off or reduced motion */
       #bgDots {
         position: fixed;
         inset: 0;
@@ -135,10 +115,7 @@
         background-image: none;
       }
 
-      /*
-        A soft dark edge around the screen plus a little grain, just to
-        give the background some texture
-      */
+      /* dark edge + grain on the background */
       body::before {
         content: "";
         position: fixed;
@@ -161,11 +138,7 @@
         background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
       }
 
-      /*
-        The two round buttons in the top left: dark mode and mute.
-        The mute button reuses the .theme-toggle styles and just sits a
-        bit further to the right.
-      */
+      /* top left buttons (dark mode + mute). mute reuses .theme-toggle, just moved over */
       .theme-toggle {
         position: fixed;
         top: 18px;
@@ -212,9 +185,7 @@
       }
 
       .sound-toggle {
-        /*
-          18px from the edge + the 46px theme button + a 12px gap
-        */
+        /* 18px edge + 46px button + 12px gap */
         left: 76px;
       }
       .sound-toggle .spk-off {
@@ -227,18 +198,12 @@
         display: block;
       }
 
-      /*
-        The main screen with the big "Hi! I'm Lenny" greeting
-      */
+      /* main screen / greeting */
       .desktop {
         position: relative;
         z-index: 2;
         height: 100vh;
-        /*
-          On phones the address bar grows and shrinks, and dvh follows the
-          real visible height. On desktop it's the same as vh, and the vh
-          line above is a fallback for older browsers.
-        */
+        /* dvh = real height on phones (address bar), vh above is the fallback */
         height: 100dvh;
         display: flex;
         flex-direction: column;
@@ -251,12 +216,7 @@
         max-width: 760px;
         padding: 24px;
       }
-      /*
-        People drag across the greeting and the dock a lot while playing
-        with the dots, so I made that text unselectable. That way a stray
-        drag doesn't highlight "Lenny" or a button label. Text inside the
-        windows can still be selected, so people can copy my email.
-      */
+      /* no text select on the greeting/dock so dragging around the dots doesnt highlight stuff. windows are still selectable (copy email) */
       .hero,
       .dock {
         -webkit-user-select: none;
@@ -297,9 +257,7 @@
         }
       }
 
-      /*
-        The dock: the row of nav buttons under the greeting
-      */
+      /* dock */
       .dock {
         margin: 72px auto 0;
         z-index: 5000;
@@ -371,9 +329,7 @@
         color: #fff;
       }
 
-      /*
-        The pop-up windows, including their open and close animations
-      */
+      /* windows + open/close animations */
       .window {
         position: fixed;
         z-index: 100;
@@ -520,10 +476,7 @@
         margin: 20px 0;
       }
 
-      /*
-        About window: the photo and name stay put at the top, and
-        everything under them scrolls
-      */
+      /* about window - header stays put, rest scrolls */
       .about-body {
         padding: 0;
         overflow: hidden;
@@ -621,9 +574,7 @@
         margin-bottom: 8px;
       }
 
-      /*
-        Links window
-      */
+      /* links window */
       .linklist {
         list-style: none;
         display: flex;
@@ -668,10 +619,7 @@
         object-fit: cover;
         display: block;
       }
-      /*
-        Some logos have a light and a dark version, so only show the one
-        that matches the current theme
-      */
+      /* light/dark logo versions, only show the one for the current theme */
       .link-ico .ico-dark {
         display: none;
       }
@@ -703,9 +651,7 @@
         opacity: 0.5;
       }
 
-      /*
-        Project cards in the Projects window
-      */
+      /* project cards */
       .work-group {
         margin-bottom: 24px;
       }
@@ -775,9 +721,7 @@
         color: var(--text);
       }
 
-      /*
-        Contact window
-      */
+      /* contact window */
       .window-body .contact-cta {
         display: inline-flex;
         align-items: center;
@@ -819,10 +763,7 @@
         font-weight: 800;
       }
 
-      /*
-        Custom scrollbars. The About window scrolls inside .about-scroll
-        instead of .window-body, so it gets the same styling.
-      */
+      /* scrollbars (about scrolls in .about-scroll not .window-body) */
       .window-body::-webkit-scrollbar,
       .about-scroll::-webkit-scrollbar {
         width: 12px;
@@ -838,17 +779,10 @@
         border-radius: 8px;
       }
 
-      /*
-        Phone layout, plus turning animations off for people who prefer
-        reduced motion
-      */
+      /* phone layout + reduced motion */
       @media (max-width: 560px) {
         .dock {
-          /*
-            On phones the dock sticks to the bottom of the screen. It's
-            centered with left and right instead of translateX, because the
-            rise animation ends on transform: none and would undo it.
-          */
+          /* phone: dock stuck to the bottom. centered w/ left+right not translateX bc the rise animation ends on transform: none */
           position: fixed;
           left: 12px;
           right: 12px;
@@ -886,23 +820,17 @@
     </style>
   </head>
   <body>
-    <!--
-      Canvas for the background dots (the code is in the script at the bottom)
-    -->
+    <!-- background dots canvas (js at the bottom) -->
     <canvas id="bgDots" aria-hidden="true"></canvas>
 
-    <!--
-      Dark mode button
-    -->
+    <!-- dark mode button -->
     <button
       class="theme-toggle"
       id="themeToggle"
       aria-label="Toggle dark mode"
       title="Toggle dark mode"
     >
-      <!--
-        Sun icon, shown in light mode
-      -->
+      <!-- sun (light mode) -->
       <svg
         class="sun"
         viewBox="0 0 24 24"
@@ -917,9 +845,7 @@
           d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8l1.8-1.8M18 6l1.8-1.8"
         />
       </svg>
-      <!--
-        Moon icon, shown in dark mode
-      -->
+      <!-- moon (dark mode) -->
       <svg
         class="moon"
         viewBox="0 0 24 24"
@@ -933,18 +859,14 @@
       </svg>
     </button>
 
-    <!--
-      Mute button
-    -->
+    <!-- mute button -->
     <button
       class="theme-toggle sound-toggle"
       id="muteToggle"
       aria-label="Mute sound effects"
       title="Mute sound effects"
     >
-      <!--
-        Speaker icon, shown when sound is on
-      -->
+      <!-- speaker (sound on) -->
       <svg
         class="spk-on"
         viewBox="0 0 24 24"
@@ -958,9 +880,7 @@
         <path d="M15.5 8.5a5 5 0 010 7" />
         <path d="M18.5 6a9 9 0 010 12" />
       </svg>
-      <!--
-        Speaker with an X, shown when muted
-      -->
+      <!-- speaker w/ x (muted) -->
       <svg
         class="spk-off"
         viewBox="0 0 24 24"
@@ -975,18 +895,12 @@
       </svg>
     </button>
 
-    <!--
-      Main screen: the greeting and the dock
-    -->
+    <!-- main screen -->
     <main class="desktop">
       <div class="hero">
         <h1 class="hi">Hi! I'm <em>Lenny</em></h1>
 
-        <!--
-          The dock. Each button's icon is a small hand-drawn SVG. To use an
-          image instead, swap the <span class="ico">...</span> for:
-            <span class="ico"><img src="my-icon.png" alt=""></span>
-        -->
+        <!-- dock. icons are inline svgs, can swap one for <img src="..."> inside .ico -->
         <nav class="dock" aria-label="Open a window">
           <button class="dock-btn" data-window="about">
             <span class="ico"
@@ -1005,10 +919,7 @@
                 /></svg></span
             >Links
           </button>
-          <!--
-            Resume is a link instead of a window. It opens resume.pdf in a
-            new tab, so it doesn't have a data-window on purpose.
-          -->
+          <!-- resume just opens the pdf in a new tab, no data-window on purpose -->
           <a
             class="dock-btn"
             href="resume.pdf"
@@ -1043,15 +954,9 @@
       </div>
     </main>
 
-    <!--
-      The windows. Each <section class="window"> is one pop-up, and its
-      content goes inside the .window-body. Don't touch the .titlebar or the
-      data-window attributes, since dragging and closing depend on them.
-    -->
+    <!-- windows. content goes in .window-body, dont mess with .titlebar or data-window (drag/close need them) -->
 
-    <!--
-      About
-    -->
+    <!-- about -->
     <section
       class="window"
       id="win-about"
@@ -1063,15 +968,10 @@
         <button class="win-close" data-close aria-label="Close">✕</button>
       </div>
       <div class="window-body about-body">
-        <!--
-          Photo and name. This part doesn't scroll.
-        -->
+        <!-- photo + name (doesnt scroll) -->
         <div class="profile-header">
           <div class="avatar">
-            <!--
-              EDIT: my photo goes here. Replace the placeholder span with:
-              <img src="me.jpg" alt="Lennart Doiron" />
-            -->
+            <!-- photo: swap the span for <img src="me.jpg" alt="Lennart Doiron" /> (add me.jpg to the deploy list too) -->
             <span class="avatar-placeholder">Placeholder</span>
           </div>
           <div class="profile-meta">
@@ -1079,22 +979,16 @@
               <span class="fullname">Lennart Doiron</span>
               <span class="nick">“Lenny”</span>
             </div>
-            <!--
-              EDIT: the line under my name
-            -->
+            <!-- line under my name -->
             <div class="tagline">
               Computer Science Student &middot; Graduating Dec 2027
             </div>
           </div>
         </div>
 
-        <!--
-          Everything below here scrolls
-        -->
+        <!-- scrolling part -->
         <div class="about-scroll">
-          <!--
-            EDIT: intro
-          -->
+          <!-- intro -->
           <div class="about-section">
             <p>
               Hi, I'm Lenny! I'm a computer science student who loves building
@@ -1107,9 +1001,7 @@
           </div>
           <div class="about-section">
             <h3>Looking For</h3>
-            <!--
-              EDIT: what I'm looking for
-            -->
+            <!-- looking for -->
             <p>
               Summer 2027 internships. I'm transferring to Southern New
               Hampshire University in January 2027, and I'd love to hear about
@@ -1119,9 +1011,7 @@
           </div>
           <div class="about-section">
             <h3>Education</h3>
-            <!--
-              EDIT: education
-            -->
+            <!-- education -->
             <p>
               <strong>Southern New Hampshire University</strong><br />
               B.S. in Computer Science &middot; Expected Dec 2027
@@ -1138,9 +1028,7 @@
           </div>
           <div class="about-section">
             <h3>Interests</h3>
-            <!--
-              EDIT: interests
-            -->
+            <!-- interests -->
             <p>
               When I'm not coding, I'm usually baking, playing video games, or
               tinkering with hardware and my 3D printer.
@@ -1150,9 +1038,7 @@
       </div>
     </section>
 
-    <!--
-      Links
-    -->
+    <!-- links -->
     <section
       class="window"
       id="win-links"
@@ -1165,10 +1051,7 @@
       </div>
       <div class="window-body">
         <div class="sub">Clicking any of the links will open a new tab</div>
-        <!--
-          EDIT: to add a link, copy one of the <li> blocks below and change
-          the URL, the logo in .link-ico, and the text.
-        -->
+        <!-- to add a link copy an <li> and change the url/logo/text -->
         <ul class="linklist">
           <li>
             <a
@@ -1212,9 +1095,7 @@
       </div>
     </section>
 
-    <!--
-      Projects
-    -->
+    <!-- projects -->
     <section
       class="window"
       id="win-projects"
@@ -1228,9 +1109,7 @@
       <div class="window-body">
         <div class="sub">A few things I've built - full work history is on my resume</div>
 
-        <!--
-          EDIT: copy a .work-item block for each new project
-        -->
+        <!-- copy a .work-item for each project -->
         <div class="work-group">
           <div class="work">
             <div class="work-item">
@@ -1338,9 +1217,7 @@
       </div>
     </section>
 
-    <!--
-      Contact
-    -->
+    <!-- contact -->
     <section
       class="window"
       id="win-contact"
@@ -1366,18 +1243,9 @@
     </section>
 
     <script>
-      /*
-        Sound effects. These are all generated in code with the Web Audio
-        API, so there are no audio files to load.
-          sfxOpen: a quick click when a window opens
-          sfxClose: a falling "thoop" when a window closes
-          sfxTheme: two notes, going down into dark mode and up into light
-      */
+      /* sound fx - all made w/ web audio, no files. open = click, close = thoop, theme = 2 notes */
       let audioCtx = null;
-      /*
-        Browsers block sound until the visitor clicks or presses a key,
-        so don't try to play anything before that
-      */
+      /* browsers block audio until the first click/keypress */
       let interacted = false;
       window.addEventListener("pointerdown", () => (interacted = true), {
         once: true,
@@ -1390,10 +1258,7 @@
 
       function sfxCtx() {
         if (!interacted) return null;
-        /*
-          Every sound goes through this function, so muting just means
-          returning nothing here
-        */
+        /* every sound goes through here so mute just returns null */
         if (document.body.classList.contains("muted")) return null;
         if (!audioCtx)
           audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -1401,9 +1266,7 @@
         return audioCtx;
       }
 
-      /*
-        A short burst of white noise, used for the open click
-      */
+      /* white noise burst for the open click */
       function noiseBurst(ac, dur) {
         const buf = ac.createBuffer(1, ac.sampleRate * dur, ac.sampleRate);
         const data = buf.getChannelData(0);
@@ -1417,9 +1280,7 @@
         const ac = sfxCtx();
         if (!ac) return;
         const t = ac.currentTime;
-        /*
-          The click itself: a very short burst of high-pitched noise
-        */
+        /* the click */
         const n = noiseBurst(ac, 0.04);
         const hp = ac.createBiquadFilter();
         hp.type = "highpass";
@@ -1429,9 +1290,7 @@
         ng.gain.exponentialRampToValueAtTime(0.001, t + 0.04);
         n.connect(hp).connect(ng).connect(ac.destination);
         n.start(t);
-        /*
-          Plus a tiny rising blip so it sounds like something opening
-        */
+        /* + little rising blip */
         const o = ac.createOscillator();
         o.type = "square";
         o.frequency.setValueAtTime(700, t);
@@ -1448,9 +1307,7 @@
         const ac = sfxCtx();
         if (!ac) return;
         const t = ac.currentTime;
-        /*
-          A falling "thoop", the opposite of the open click
-        */
+        /* falling thoop */
         const o = ac.createOscillator();
         o.type = "triangle";
         o.frequency.setValueAtTime(620, t);
@@ -1467,9 +1324,7 @@
         const ac = sfxCtx();
         if (!ac) return;
         const t = ac.currentTime;
-        /*
-          Two soft notes: C5 down to G4 going dark, G4 up to C5 going light
-        */
+        /* C5 -> G4 going dark, G4 -> C5 going light */
         const notes = toDark ? [523.25, 392] : [392, 523.25];
         notes.forEach((freq, i) => {
           const start = t + i * 0.09;
@@ -1486,10 +1341,7 @@
         });
       }
 
-      /*
-        A round "bloop" with a quieter copy an octave higher on top.
-        It plays when sound gets turned back on.
-      */
+      /* bloop + quieter octave up, plays when unmuting */
       function bloop(from, to, vol, dur) {
         const ac = sfxCtx();
         if (!ac) return;
@@ -1518,14 +1370,9 @@
         h.stop(t + dur);
       }
 
-      /*
-        Dark mode. The choice is saved in localStorage so it sticks
-        between visits.
-      */
+      /* dark mode, saved in localStorage */
       const toggle = document.getElementById("themeToggle");
-      /*
-        Dark is the default. It's only light if the visitor picked it before.
-      */
+      /* dark by default unless they picked light */
       if (localStorage.getItem("theme") !== "light")
         document.body.classList.add("dark");
       toggle.addEventListener("click", () => {
@@ -1535,9 +1382,7 @@
         sfxTheme(dark);
       });
 
-      /*
-        Mute button. This choice is saved in localStorage too.
-      */
+      /* mute, also saved */
       const muteToggle = document.getElementById("muteToggle");
       function syncMuteLabel() {
         const label = document.body.classList.contains("muted")
@@ -1553,27 +1398,18 @@
         const muted = document.body.classList.toggle("muted");
         localStorage.setItem("muted", muted ? "1" : "0");
         syncMuteLabel();
-        /*
-          Play a little blip when sound comes back on
-        */
+        /* blip when unmuting */
         if (!muted) bloop(440, 740, 0.2, 0.2);
       });
 
-      /*
-        Window manager: opening, closing, bringing to the front, and dragging
-      */
+      /* window stuff - open/close/focus/drag */
       let zTop = 100;
       function focusWin(win) {
         zTop += 1;
         win.style.zIndex = zTop;
       }
 
-      /*
-        Keeps a window fully on screen. The starting positions are
-        hard-coded, so on a phone they could end up off the edge.
-        offsetWidth/offsetHeight ignore the open animation's scaling,
-        so it's fine to measure while the window is still opening.
-      */
+      /* keep windows on screen (start positions are hardcoded so they can be off screen on phones). offsetWidth ignores the scale anim so its fine mid-open */
       function clampWin(win) {
         const pad = 4;
         let x = parseFloat(win.style.left) || 0;
@@ -1622,9 +1458,7 @@
         );
         btn && btn.classList.remove("open");
         sfxClose();
-        /*
-          Play the shrink animation first, then actually hide the window
-        */
+        /* shrink anim then hide */
         win.classList.add("closing");
         win.addEventListener(
           "animationend",
@@ -1633,10 +1467,7 @@
         );
       }
 
-      /*
-        Clicking a dock button opens its window, or closes it if it's
-        already open
-      */
+      /* dock click toggles the window */
       function toggleWin(name) {
         const win = document.querySelector(
           '.window[data-window="' + name + '"]',
@@ -1650,23 +1481,16 @@
         else openWin(name);
       }
 
-      /*
-        Dock buttons
-      */
+      /* dock buttons */
       document.querySelectorAll(".dock-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
-          /*
-            Resume doesn't have a window since it just opens the PDF,
-            but it should still play the open sound
-          */
+          /* resume has no window, just play the sound */
           if (btn.dataset.window) toggleWin(btn.dataset.window);
           else sfxOpen();
         });
       });
 
-      /*
-        Text links that open a window, like <a href="#" data-open="projects">
-      */
+      /* text links that open windows (data-open="...") */
       document.querySelectorAll("a[data-open]").forEach((link) => {
         link.addEventListener("click", (e) => {
           e.preventDefault();
@@ -1674,10 +1498,7 @@
         });
       });
 
-      /*
-        Set up each window: the close button, clicking to bring it to the
-        front, and dragging it by the title bar
-      */
+      /* per window: close btn, click to focus, drag by titlebar */
       document.querySelectorAll(".window").forEach((win) => {
         win.addEventListener("mousedown", () => focusWin(win));
 
@@ -1728,9 +1549,7 @@
         }
       });
 
-      /*
-        Esc closes whichever open window is on top
-      */
+      /* esc closes the top window */
       document.addEventListener("keydown", (e) => {
         if (e.key !== "Escape") return;
         const open = [...document.querySelectorAll(".window.show")].sort(
@@ -1739,17 +1558,9 @@
         if (open[0]) closeWin(open[0]);
       });
 
-      /*
-        The background dots that react to the mouse. The canvas draws the
-        same 22px grid as the CSS background, but dots near the cursor get
-        pushed away, grow a little, and take on the accent color. When the
-        cursor moves on, they spring back into place.
-
-        To keep it fast, the whole grid is drawn once onto a hidden canvas.
-        Each frame just copies that image and redraws the few dots that are
-        actually moving (the "active" set). Once every dot has settled, the
-        animation loop stops completely.
-      */
+      /* background dots
+         same 22px grid as the css bg. dots near the cursor get pushed/grow/turn blue then spring back
+         grid is drawn once offscreen, each frame only redraws the moving ones, loop stops when everything settles */
       (function () {
         if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
         const canvas = document.getElementById("bgDots");
@@ -1757,14 +1568,12 @@
         const ctx = canvas.getContext("2d");
         document.body.classList.add("has-bg-canvas");
 
-        /*
-          GAP: space between dots (matches the CSS background)
-          DOT_R: how big a dot is when it's resting
-          RADIUS: how far from the cursor dots get pushed
-          PUSH: how hard they get pushed
-          SPRING: how strongly they pull back home
-          FRICTION: slows them down so they don't bounce forever
-        */
+        /* GAP - dot spacing (same as css)
+           DOT_R - resting size
+           RADIUS - push range
+           PUSH - push strength
+           SPRING - pull back home
+           FRICTION - so they stop bouncing */
         const GAP = 22;
         const DOT_R = 1;
         const RADIUS = 130;
@@ -1809,10 +1618,7 @@
           cols = Math.ceil(w / GAP) + 1;
           rows = Math.ceil(h / GAP) + 1;
           dots = [];
-          /*
-            Line the dots up exactly with the CSS pattern (a dot at 1px 1px
-            in every 22px square)
-          */
+          /* line up w/ the css dots (1px 1px in each 22px square) */
           for (let j = 0; j < rows; j++)
             for (let i = 0; i < cols; i++) {
               const hx = 1 + i * GAP,
@@ -1824,10 +1630,7 @@
           composite();
         }
 
-        /*
-          Draws one frame: the saved grid, with the moving dots erased from
-          their home spots and redrawn wherever they are now
-        */
+        /* draw a frame: copy saved grid, erase moving dots, redraw them where they are */
         function composite() {
           ctx.clearRect(0, 0, w, h);
           ctx.drawImage(staticLayer, 0, 0, w, h);
@@ -1837,10 +1640,7 @@
             const offset = Math.hypot(d.x - d.hx, d.y - d.hy);
             const dist = Math.hypot(d.x - mouse.x, d.y - mouse.y);
             const prox = dist < RADIUS ? 1 - dist / RADIUS : 0;
-            /*
-              "glow" is how lit up a dot looks. It's strongest near the
-              cursor and fades as the dot settles back home.
-            */
+            /* glow = how lit up, strongest near the cursor */
             const glow = Math.min(1, Math.max(prox, offset / 8));
             const r = DOT_R + 1.6 * glow;
             ctx.fillStyle = dotColor;
@@ -1857,9 +1657,7 @@
         }
 
         function frame() {
-          /*
-            Wake up every dot close enough to the cursor to get pushed
-          */
+          /* wake up dots near the cursor */
           const i0 = Math.max(0, Math.floor((mouse.x - RADIUS) / GAP)),
             i1 = Math.min(cols - 1, Math.ceil((mouse.x + RADIUS) / GAP)),
             j0 = Math.max(0, Math.floor((mouse.y - RADIUS) / GAP)),
@@ -1880,10 +1678,7 @@
             d.vy = (d.vy + (d.hy - d.y) * SPRING) * FRICTION;
             d.x += d.vx;
             d.y += d.vy;
-            /*
-              Once a dot has settled and the cursor is far away, snap it
-              home and stop updating it
-            */
+            /* settled + cursor far away -> snap home, stop updating */
             if (
               dist >= RADIUS &&
               Math.abs(d.x - d.hx) < 0.15 &&
@@ -1915,11 +1710,7 @@
           mouse.y = e.clientY;
           wake();
         });
-        /*
-          On touch screens the browser takes over a drag after the first
-          pointer event and stops sending pointermove, so I follow the
-          finger with touchmove too. It's passive, so scrolling still works.
-        */
+        /* touch: browser takes over the drag and stops pointermove, so use touchmove too (passive so scrolling still works) */
         window.addEventListener(
           "touchmove",
           (e) => {
@@ -1929,10 +1720,7 @@
           },
           { passive: true },
         );
-        /*
-          When the mouse leaves the page or a finger lifts, let the dots
-          settle back down
-        */
+        /* mouse left / finger up -> let the dots settle */
         document.documentElement.addEventListener("pointerleave", () => {
           mouse.x = mouse.y = -1e4;
           wake();
@@ -1943,11 +1731,7 @@
             wake();
           }
         });
-        /*
-          A touch drag the browser took over ends with pointercancel
-          instead of pointerup. Without these, the dots would stay pushed
-          out after the finger lifts.
-        */
+        /* touch drags end w/ pointercancel not pointerup, without this the dots stay pushed out */
         window.addEventListener("pointercancel", () => {
           mouse.x = mouse.y = -1e4;
           wake();
@@ -1961,9 +1745,7 @@
         window.addEventListener("touchend", touchDone);
         window.addEventListener("touchcancel", touchDone);
 
-        /*
-          Redraw the dots when the theme changes, since their colors change
-        */
+        /* redraw on theme change (colors change) */
         new MutationObserver(() => {
           readColors();
           paintStatic();

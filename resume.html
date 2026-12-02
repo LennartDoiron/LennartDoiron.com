@@ -1,24 +1,10 @@
 <!DOCTYPE html>
-<!--
-  Lennart Doiron — Résumé (print-to-PDF source)
-
-  HOW TO MAKE THE PDF:
-    1. Open this file in a browser:  start resume.html
-    2. Ctrl+P (Print)
-    3. Destination: "Save as PDF"
-    4. Paper: Letter | Margins: Default (or "None" — the @page rule sets them)
-    5. Turn ON "Background graphics" so the accent rules print.
-    6. Save it as  resume.pdf  in this same folder so the site's Resume button finds it.
-
-  This is plain HTML/CSS with real selectable text (parses fine in recruiter
-  applicant-tracking systems). Edit the text between the tags to update it.
--->
+<!-- resume -> resume.pdf. print from chrome, save as pdf, letter, background graphics on -->
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- This <title> becomes the PDF's title, which is what the browser tab
-         shows when the resume.pdf is opened. -->
+    <!-- title = pdf title -->
     <title>Lenny Doiron - Resume</title>
     <style>
       :root {
@@ -47,11 +33,7 @@
         padding: 0.5in 0.55in;
       }
 
-      /* On screen the body has padding so it isn't edge-to-edge; in print the
-         @page margins already handle that, so drop the padding (and the
-         centering cap) to reclaim ~1in of vertical space and keep it 1 page.
-         This MUST come after the base `body` rule — equal specificity means
-         source order decides, and otherwise the padding above would win. */
+      /* print: drop the padding (margins come from @page). has to stay after the body rule above */
       @media print {
         body {
           padding: 0;
@@ -59,7 +41,7 @@
         }
       }
 
-      /* ===== Header ===== */
+      /* header */
       header {
         text-align: center;
         margin-bottom: 6px;
@@ -89,7 +71,7 @@
         margin: 0 7px;
       }
 
-      /* ===== Sections ===== */
+      /* sections */
       section {
         margin-bottom: 6px;
       }
@@ -189,7 +171,7 @@
       </div>
     </header>
 
-    <!-- ===================== EDUCATION ===================== -->
+    <!-- education -->
     <section>
       <h2>Education</h2>
 
@@ -227,7 +209,7 @@
       </div>
     </section>
 
-    <!-- ===================== TECHNICAL SKILLS ===================== -->
+    <!-- skills -->
     <section>
       <h2>Technical Skills</h2>
       <div class="skills-row">
@@ -241,7 +223,7 @@
       </div>
     </section>
 
-    <!-- ===================== PROJECTS ===================== -->
+    <!-- projects -->
     <section>
       <h2>Projects</h2>
 
@@ -322,7 +304,7 @@
       </div>
     </section>
 
-    <!-- ===================== EXPERIENCE ===================== -->
+    <!-- experience -->
     <section>
       <h2>Experience</h2>
 
