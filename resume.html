@@ -39,8 +39,8 @@
       body {
         font-family: "Nunito", "Helvetica Neue", Arial, sans-serif;
         color: var(--ink);
-        font-size: 10pt;
-        line-height: 1.28;
+        font-size: 9.7pt;
+        line-height: 1.22;
         margin: 0;
         max-width: 7.4in;
         margin-inline: auto;
@@ -62,7 +62,7 @@
       /* ===== Header ===== */
       header {
         text-align: center;
-        margin-bottom: 10px;
+        margin-bottom: 6px;
       }
       h1 {
         font-size: 21pt;
@@ -91,7 +91,7 @@
 
       /* ===== Sections ===== */
       section {
-        margin-bottom: 9px;
+        margin-bottom: 6px;
       }
       h2 {
         font-size: 11.5pt;
@@ -99,13 +99,13 @@
         text-transform: uppercase;
         letter-spacing: 1px;
         color: var(--ink);
-        margin: 0 0 7px;
+        margin: 0 0 5px;
         padding-bottom: 3px;
         border-bottom: 2px solid var(--accent);
       }
 
       .entry {
-        margin-bottom: 5px;
+        margin-bottom: 3px;
       }
       section:last-of-type {
         margin-bottom: 0;
@@ -147,7 +147,7 @@
         padding-left: 18px;
       }
       li {
-        margin-bottom: 2px;
+        margin-bottom: 1px;
       }
 
       .skills-row {
@@ -169,7 +169,9 @@
   <body>
     <header>
       <h1>Lennart &ldquo;Lenny&rdquo; Doiron</h1>
-      <div class="tagline">Computer Science Student</div>
+      <div class="tagline">
+        Computer Science Student &middot; Graduating Dec 2027
+      </div>
       <div class="contact">
         Orange, MA &middot; Open to relocation &amp; remote
         <span class="sep">|</span>
@@ -194,19 +196,23 @@
       <div class="entry">
         <div class="entry-head">
           <span
-            ><span class="entry-org">University of Massachusetts Amherst</span>
+            ><span class="entry-org">Southern New Hampshire University</span>
             &mdash; B.S. in Computer Science</span
           >
           <span class="entry-meta">Expected Dec 2027</span>
         </div>
-        <div class="entry-sub">Amherst, MA</div>
-        <!-- EDIT: add your strongest/relevant classes, e.g.
-             Data Structures, Algorithms, Discrete Math, Computer Systems.
-             Uncomment and fill in:
-        <ul>
-          <li><strong>Relevant coursework:</strong> Data Structures, Algorithms, &hellip;</li>
-        </ul>
-        -->
+        <div class="entry-sub">Manchester, NH</div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <span
+            ><span class="entry-org">University of Massachusetts Amherst</span>
+            &mdash; Computer Science</span
+          >
+          <span class="entry-meta">2025 &ndash; 2026</span>
+        </div>
+        <div class="entry-sub">Amherst, MA &middot; Transferred to SNHU</div>
       </div>
 
       <div class="entry">
@@ -226,17 +232,69 @@
       <h2>Technical Skills</h2>
       <div class="skills-row">
         <span class="skills-label">Programming Languages:</span>
-        TypeScript, JavaScript, Python &middot; &nbsp;Familiar: Java, C, C++
+        JavaScript, TypeScript, Python, Java, C, C++
       </div>
       <div class="skills-row">
-        <span class="skills-label">Web &amp; Tools:</span>
-        HTML, CSS, MySQL, Git, GitHub, Docker
+        <span class="skills-label">Frameworks &amp; Tools:</span>
+        HTML, CSS, Node.js, Express, MongoDB, Tailwind CSS, Jest, Git, GitHub,
+        Docker
       </div>
     </section>
 
     <!-- ===================== PROJECTS ===================== -->
     <section>
       <h2>Projects</h2>
+
+      <div class="entry">
+        <div class="entry-head">
+          <span
+            ><span class="entry-title">TrashBot</span> &mdash; self-sorting
+            trash &amp; recycling bin,
+            <span class="entry-org">HackUMass XIV</span></span
+          >
+          <span class="entry-meta">Fall 2026</span>
+        </div>
+        <div class="entry-sub">
+          Raspberry Pi 5, Python, Autodesk Fusion 360, OpenAI CLIP
+        </div>
+        <ul>
+          <li>
+            Co-built a bin that uses a camera and OpenAI's CLIP model to sort
+            items into recycling or trash by tilting a tray; runs fully offline
+            on a Raspberry Pi.
+          </li>
+          <li>
+            Wired and integrated the hardware, designed the lid in Fusion 360,
+            and taught the model with reference photos and voice-command
+            corrections.
+          </li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <span
+            ><span class="entry-title">UMass Lost &amp; Found</span> &mdash;
+            campus lost-and-found web app,
+            <span class="entry-org">Course project</span></span
+          >
+          <span class="entry-meta">Fall 2026</span>
+        </div>
+        <div class="entry-sub">
+          JavaScript, Node.js, Express, MongoDB, EJS, HTMX, Tailwind CSS, Jest
+        </div>
+        <ul>
+          <li>
+            Built the lost-items backend (Express routes, controller, service,
+            MongoDB repository) for an app that centralizes campus
+            lost-and-found listings, as one of four developers.
+          </li>
+          <li>
+            Wrote Jest unit tests, styled the responsive layouts with Tailwind
+            CSS, and added a health-check endpoint.
+          </li>
+        </ul>
+      </div>
 
       <div class="entry">
         <div class="entry-head">
@@ -252,17 +310,13 @@
         <ul>
           <li>
             Built a desktop OS style portfolio from scratch with no frameworks or
-            build steps. Uses draggable, focus stacking windows over raw mouse
+            build steps, using draggable, focus-stacking windows over raw mouse
             and touch events in a single self-contained file.
           </li>
           <li>
             Wrote an interactive Canvas particle field that reacts to cursor and
             touch input, with a persisted light/dark theme system and a
             reduced-motion fallback for accessibility.
-          </li>
-          <li>
-            Deployed to GitHub Pages on a custom apex domain via an automated
-            GitHub Actions workflow on every push to main.
           </li>
         </ul>
       </div>
@@ -283,10 +337,9 @@
         <div class="entry-sub">Orange, MA</div>
         <ul>
           <li>
-            Diagnosed and resolved residential network faults including signal
-            loss, latency, and throughput degradation, isolating issues across
-            coax and fiber-fed lines using signal meters and line testing
-            equipment.
+            Diagnosed and resolved residential network faults (signal loss,
+            latency, throughput degradation) on coax and fiber-fed lines using
+            signal meters and line testing equipment.
           </li>
           <li>
             Configured and deployed routers, modems, and customer premises
@@ -309,14 +362,6 @@
           <li>
             Supervised stations and team members across full shifts, ensuring
             accurate order prep and adherence to safety and cleanliness protocols.
-          </li>
-          <li>
-            Executed cash-handling and security procedures and held cashiers
-            accountable to company policy.
-          </li>
-          <li>
-            Directed and coached staff, maintaining a positive, respectful team
-            environment.
           </li>
         </ul>
       </div>
@@ -356,22 +401,7 @@
             Maintained and upgraded 8 lab computers; installed software and
             troubleshot hardware and software problems.
           </li>
-          <li>Designed course advertising materials in Adobe Photoshop.</li>
         </ul>
-      </div>
-
-      <div class="entry">
-        <div class="entry-head">
-          <span
-            ><span class="entry-title">Career Break</span> &mdash; Family
-            Caregiving</span
-          >
-          <span class="entry-meta">Jun 2022 &ndash; Aug 2023</span>
-        </div>
-        <div class="entry-sub">
-          Full-time family caregiving responsibilities; returned to school
-          Aug 2023.
-        </div>
       </div>
     </section>
   </body>

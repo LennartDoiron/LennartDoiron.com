@@ -735,6 +735,14 @@
         letter-spacing: 0.04em;
         font-weight: 700;
       }
+      .work-item p.work-links {
+        display: flex;
+        gap: 16px;
+        margin-top: 10px;
+      }
+      .work-item p strong {
+        color: var(--text);
+      }
 
       /*
         Contact window
@@ -1183,10 +1191,81 @@
             </div>
             <div class="work-item">
               <div class="top">
-                <h3>WIP</h3>
-                <span class="yr">2026</span>
+                <h3>TrashBot</h3>
+                <span class="yr">HackUMass XIV &middot; 2026</span>
               </div>
-              <p>WIP</p>
+              <p>
+                A self-sorting trash &amp; recycling bin. Drop an item on the
+                tray and a camera decides whether it's recycling, trash, or
+                something to ask about (like batteries), then a servo tilts the
+                tray into the right bin. It also takes voice commands, learns from spoken
+                corrections, and runs fully offline on a Raspberry Pi 5.
+              </p>
+              <p>
+                <strong>My part:</strong> I handled the hardware, wiring the
+                Raspberry Pi to the camera, servo, and I2S microphone, and
+                designed the 3D model for the lid in Fusion 360. I also taught
+                the vision model by taking reference photos with the camera and
+                correcting its sorts through voice commands.
+              </p>
+              <div class="tags">
+                <span class="tag">Raspberry Pi</span>
+                <span class="tag">Fusion 360</span>
+                <span class="tag">Python</span>
+                <span class="tag">CLIP</span>
+                <span class="tag">Vosk</span>
+              </div>
+              <p class="work-links">
+                <a
+                  href="https://devpost.com/software/auto-trash-sorter"
+                  target="_blank"
+                  rel="noopener"
+                  >Devpost ↗</a
+                >
+                <a
+                  href="https://github.com/LennartDoiron/TrashBot"
+                  target="_blank"
+                  rel="noopener"
+                  >GitHub ↗</a
+                >
+              </p>
+            </div>
+            <div class="work-item">
+              <div class="top">
+                <h3>UMass Lost &amp; Found</h3>
+                <span class="yr">Course project &middot; 2026</span>
+              </div>
+              <p>
+                A web app that brings UMass Amherst's scattered lost-and-found
+                listings into one place. Students and staff can sign in, post
+                items they've lost or found, browse what's been reported, and
+                delete their own posts. Built by a team of four over several
+                sprints, with every change going through a reviewed pull
+                request.
+              </p>
+              <p>
+                <strong>My part:</strong> I set up the Express server, built
+                the backend for lost items (routes, controller, service, and
+                MongoDB repository), wrote its Jest tests, styled the
+                responsive layouts with Tailwind CSS, and added a health-check
+                endpoint.
+              </p>
+              <div class="tags">
+                <span class="tag">JavaScript</span>
+                <span class="tag">Node.js</span>
+                <span class="tag">Express</span>
+                <span class="tag">MongoDB</span>
+                <span class="tag">Tailwind</span>
+                <span class="tag">Jest</span>
+              </div>
+              <p class="work-links">
+                <a
+                  href="https://github.com/MalachiAflynn/Umass-lost-and-found"
+                  target="_blank"
+                  rel="noopener"
+                  >GitHub ↗</a
+                >
+              </p>
             </div>
           </div>
         </div>
